@@ -90,6 +90,7 @@ body{position:relative;color:var(--branco);font-family:Inter,Arial,sans-serif}
 const P=new URLSearchParams(location.search);
 const F=P.get('f')||'post';
 const AG=JSON.parse(decodeURIComponent(P.get('d')));
+const BAT=P.get('b')?JSON.parse(decodeURIComponent(P.get('b'))):null; // batidas da música (ms) para os refletores
 const W=1080,H=F==='post'?1350:1920;
 document.documentElement.style.setProperty('--w',W+'px');document.documentElement.style.setProperty('--h',H+'px');
 const $=id=>document.getElementById(id);
@@ -161,10 +162,17 @@ function set(el,o,tx=0,ty=0,s=1){el.style.opacity=o;el.style.transform=`translat
 let diaAtual=-1;
 window.quadro=function(t){
   // refletores acendem
+  // refletores: acendem um a um e depois balançam e piscam na batida da música
+  let kb=-1,pB=0,flash=0;
+  if(BAT){const bt=BAT.batidas_ms;while(kb+1<bt.length&&bt[kb+1]<=t)kb++;
+    if(kb>=0){const prox=bt[kb+1]||bt[kb]+400;pB=(t-bt[kb])/(prox-bt[kb]);flash=(BAT.forca[kb]||.6)*Math.exp(-(t-bt[kb])/150)}}
+  const amp=BAT?11*seg(t,1800,2800):0;
   L.luzes.forEach((l,i)=>{const t0=300+i*350;const on=seg(t,t0,t0+250);const pisca=(t>t0&&t<t0+420)?(Math.sin((t-t0)/18)>0?1:.35):1;
-    const im=$('rf'+i);im.style.setProperty('--b',(.25+.75*l.b*on*pisca).toFixed(3));
-    const f=$('fx'+i);if(f)f.style.opacity=(l.f.o*seg(t,t0+100,t0+700)*pisca).toFixed(3)});
-  (L.pocas||[]).forEach((c,i)=>{$('pc'+i).style.opacity=seg(t,900+i*700,1900+i*700).toFixed(3)});
+    const dir=(i%2?-1:1);const giro=kb>=0?amp*dir*Math.sin(Math.PI*(kb+pB)/2):0;
+    const im=$('rf'+i);im.style.setProperty('--b',(Math.min(1.6,(.25+.75*l.b*on*pisca)*(1+.45*flash))).toFixed(3));
+    im.style.transform=`rotate(${90+l.r+giro}deg) scaleY(-1)`;
+    const f=$('fx'+i);if(f){f.style.opacity=Math.min(1,l.f.o*seg(t,t0+100,t0+700)*pisca*(.85+.5*flash)).toFixed(3);f.style.transform=`rotate(${l.f.r+giro*1.6}deg)`}});
+  (L.pocas||[]).forEach((c,i)=>{$('pc'+i).style.opacity=(seg(t,900+i*700,1900+i*700)*(.8+.4*flash)).toFixed(3)});
   // foto
   set($('foto'),seg(t,2600,3800),(1-seg(t,2600,3800))*80);
   // intro

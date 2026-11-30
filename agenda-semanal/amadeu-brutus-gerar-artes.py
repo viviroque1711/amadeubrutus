@@ -17,6 +17,10 @@ html = (base / "amadeu-brutus-arte-agenda.html").read_text(encoding="utf-8")
 for k, v in CFG.items():
     html = html.replace(k, str((base / v).resolve()) if k != "FONTES" else str((base / v).resolve()))
 tmp = base / "_arte_render.html"; tmp.write_text(html, encoding="utf-8")
+bat = ""
+if audio:
+    jb = pathlib.Path(audio).resolve().with_name(pathlib.Path(audio).stem + "-batidas.json")
+    if jb.exists(): bat = "&b=" + urllib.parse.quote(jb.read_text(encoding="utf-8"))
 nome = "Amadeu Brutus Agenda de Shows " + dados["semana"].replace("/", "-")
 chrome = shutil.which("google-chrome") or shutil.which("chromium")
 try:
@@ -25,7 +29,7 @@ try:
     for f in modos:
         w, h = DIM[f]
         pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
-        pg.goto(f"file://{tmp}?f={f}&d={d}")
+        pg.goto(f"file://{tmp}?f={f}&d={d}" + (bat if f == "reels" else ""))
         dur = pg.evaluate("montar()")
         if f != "reels":
             pg.screenshot(path=str(saida / f"{nome} {f}.png"))
