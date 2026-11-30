@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../public/fonts/amadeu-brutus-anton-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;src:url(../public/fonts/amadeu-brutus-inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(../public/fonts/amadeu-brutus-inter-600.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;src:url(../public/fonts/amadeu-brutus-inter-800.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--w);height:var(--h);overflow:hidden}
+body{position:relative;font-family:Inter,sans-serif;color:#fff;
+  background:radial-gradient(ellipse 90% 60% at 50% 32%,#184373 0%,#0e2c52 42%,#091a33 78%,#06122a 100%)}
+.ruido{position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 7px)}
+.luz{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.foto{position:absolute;pointer-events:none}
+.foto img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 97%);mask-image:linear-gradient(180deg,#000 70%,transparent 97%);filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.titulo{position:absolute;text-align:center}
+.titulo h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff0b8 0%,#ecc565 34%,#c99532 62%,#a8771f 74%,#efcd72 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 5px 0 rgba(0,0,0,.38)) drop-shadow(0 0 22px rgba(236,190,90,.25))}
+.titulo h1 span{display:block}
+.brilho{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,250,225,.75) 50%,transparent 60%);
+  mix-blend-mode:overlay;transform:translateX(-120%)}
+.semana{font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#e7bd55;margin-top:14px}
+.lista{position:absolute;list-style:none;display:flex;flex-direction:column}
+.show{border:2px solid rgba(146,180,224,.58);border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(3,12,28,.30));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;justify-content:center;overflow:hidden;white-space:nowrap}
+.show .l1{color:#e7bd55;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.show .l2{color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.005em}
+.show .l3{color:#d3dbe7;font-weight:400}
+.rodape{position:absolute;left:0;right:0;text-align:center}
+.rodape .nos{font-weight:600;color:#fff}
+.rodape .site{color:#9fb3cf;font-weight:600;letter-spacing:.06em;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="ruido"></div>
+<div class="luz" id="luz1"></div>
+<div class="foto" id="foto"><img src="../public/images/Amadeu Brutus com violão recorte.png" alt=""></div>
+<div class="titulo" id="titulo"><h1><span>Agenda</span><span>de shows</span></h1><div class="brilho" id="brilho"></div><p class="semana" id="semana"></p></div>
+<ol class="lista" id="lista"></ol>
+<div class="rodape" id="rodape"><p class="nos">Nos vemos lá!</p><p class="site">@amadeubrutus · amadeubrutus.com.br</p></div>
+<script>
+const P=new URLSearchParams(location.search);
+const FMT=P.get('f')||'post';
+const AG=JSON.parse(decodeURIComponent(P.get('d')));
+const L={
+ post:{w:1080,h:1350,
+   foto:{left:470,top:6,width:640},
+   luz:{left:560,top:20,w:460,h:360,c:'rgba(255,214,140,.22)'},
+   titulo:{left:56,top:62,width:470,align:'left',fs:118,one:false,sem:21},
+   lista:{left:56,top:420,width:968,rowH:70,gap:7,f1:16,f2:21,f3:14.5,pad:22},
+   rodape:{top:1268,fs:22,fs2:15}},
+ story:{w:1080,h:1920,
+   foto:{left:20,top:96,width:1120},
+   luz:{left:240,top:120,w:700,h:520,c:'rgba(255,214,140,.20)'},
+   titulo:{left:60,top:758,width:960,align:'center',fs:112,one:true,sem:22},
+   lista:{left:64,top:938,width:952,rowH:67,gap:7,f1:16.5,f2:22,f3:14.5,pad:24},
+   rodape:{top:1758,fs:23,fs2:15}},
+ reels:{w:1080,h:1920,
+   foto:{left:20,top:120,width:1120},
+   luz:{left:240,top:140,w:700,h:520,c:'rgba(255,214,140,.20)'},
+   titulo:{left:60,top:790,width:960,align:'center',fs:112,one:true,sem:22},
+   lista:{left:64,top:972,width:952,rowH:61,gap:6,f1:15.5,f2:20.5,f3:13.5,pad:24},
+   rodape:{top:1712,fs:22,fs2:14}}
+}[FMT];
+const R=document.documentElement.style;R.setProperty('--w',L.w+'px');R.setProperty('--h',L.h+'px');
+const px=v=>v+'px';
+Object.assign(foto.style,{left:px(L.foto.left),top:px(L.foto.top),width:px(L.foto.width)});
+Object.assign(luz1.style,{left:px(L.luz.left),top:px(L.luz.top),width:px(L.luz.w),height:px(L.luz.h),background:L.luz.c});
+Object.assign(titulo.style,{left:px(L.titulo.left),top:px(L.titulo.top),width:px(L.titulo.width),textAlign:L.titulo.align});
+const h1=titulo.querySelector('h1');h1.style.fontSize=px(L.titulo.fs);
+if(L.titulo.one){h1.querySelectorAll('span').forEach(s=>s.style.display='inline');h1.querySelector('span').after(' ')}
+semana.textContent=AG.semana;semana.style.fontSize=px(L.titulo.sem);
+Object.assign(lista.style,{left:px(L.lista.left),top:px(L.lista.top),width:px(L.lista.width),gap:px(L.lista.gap)});
+const up=s=>s.toLocaleUpperCase('pt-BR');
+AG.shows.forEach((s,i)=>{
+  const li=document.createElement('li');li.className='show';
+  li.style.height=px(L.lista.rowH);li.style.padding='0 '+px(L.lista.pad);
+  let quando=s.dia+(s.hoje?' (hoje)':'');
+  quando+= s.periodo? ' - '+s.periodo+' ('+s.hora+')' : ' - '+s.hora;
+  const end=[s.endereco,s.bairro?s.bairro+', '+s.cidade:s.cidade].join(' - ')+' - SP';
+  li.innerHTML=`<span class="l1">• ${quando}</span><span class="l2">${s.local.replace(' · ',' - ')}</span><span class="l3">${end}</span>`;
+  li.querySelector('.l1').style.fontSize=px(L.lista.f1);
+  li.querySelector('.l2').style.fontSize=px(L.lista.f2);
+  li.querySelector('.l3').style.fontSize=px(L.lista.f3);
+  lista.appendChild(li);
+});
+Object.assign(rodape.style,{top:px(L.rodape.top)});
+rodape.querySelector('.nos').style.fontSize=px(L.rodape.fs);rodape.querySelector('.site').style.fontSize=px(L.rodape.fs2);
+
+window.montar=async()=>{
+  await document.fonts.ready;
+  await new Promise(r=>{const im=foto.querySelector('img');im.complete?r():im.onload=r});
+  // texto que não cabe encolhe
+  document.querySelectorAll('.show span').forEach(sp=>{
+    let fs=parseFloat(sp.style.fontSize);const max=lista.clientWidth-2*L.lista.pad-4;
+    while(sp.scrollWidth>max&&fs>9){fs-=.5;sp.style.fontSize=px(fs)}
+  });
+  if(FMT==='reels'){
+    const opt=(d,dur)=>({duration:dur,delay:d,fill:'both',easing:'cubic-bezier(.2,.75,.25,1)'});
+    foto.animate([{opacity:0,transform:'translateY(60px) scale(1.06)'},{opacity:1,transform:'none'}],opt(0,1400));
+    luz1.animate([{opacity:0},{opacity:1}],opt(200,1600));
+    luz1.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:4000,delay:1800,iterations:3,fill:'both'});
+    h1.animate([{opacity:0,transform:'translateY(-40px)',letterSpacing:'.12em'},{opacity:1,transform:'none',letterSpacing:'.01em'}],opt(700,1100));
+    semana.animate([{opacity:0},{opacity:1}],opt(1500,700));
+    document.querySelectorAll('.show').forEach((li,i)=>{
+      const x=i%2?90:-90;
+      li.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],opt(1800+i*190,700));
+    });
+    rodape.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],opt(4300,800));
+    brilho.animate([{transform:'translateX(-120%)'},{transform:'translateX(120%)'}],{duration:1300,delay:5200,fill:'both',easing:'ease-in-out'});
+    brilho.animate([{transform:'translateX(-120%)'},{transform:'translateX(120%)'}],{duration:1300,delay:9200,fill:'none',easing:'ease-in-out'});
+    document.getAnimations().forEach(a=>a.pause());
+  }
+  return true;
+};
+window.quadro=t=>{document.getAnimations().forEach(a=>{a.currentTime=t})};
+</script>
+</body>
+</html>
