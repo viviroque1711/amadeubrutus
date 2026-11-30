@@ -111,7 +111,7 @@ const L={
  story:{titulo:{x:85,y:196,fs:110},lista:{x:84,y:446,w:620,fs:36,gap:8,padT:17,padB:19},
    foto:{x:470,y:170,h:1660},apoio:{y:1600,fs:24},arroba:{y:1695,fs:46},site:{y:1760,fs:28},logo:{x:858,y:1676,w:140},
    luzes:[{x:20,y:-30,r:-18,b:1,f:{x:94,y:104,r:-22,w:320,h:620,o:.55}},{x:275,y:-38,r:-6,b:1,f:{x:350,y:98,r:-3,w:320,h:620,o:.5}},{x:680,y:-25,r:12,b:1,f:{x:752,y:116,r:8,w:360,h:900,o:.6}},{x:935,y:-5,r:28,b:1,f:{x:1007,y:140,r:22,w:340,h:820,o:.55}}],rw:155,
-   pocas:[{x:40,y:150,w:640,h:320},{x:560,y:360,w:560,h:520}]}
+   pocas:[{x:40,y:150,w:640,h:320},{x:560,y:360,w:560,h:520}],alvo:{x:918,y:600}}
 }[F==='post'?'post':'story'];
 
 /* refletores */
@@ -162,17 +162,38 @@ function set(el,o,tx=0,ty=0,s=1){el.style.opacity=o;el.style.transform=`translat
 let diaAtual=-1;
 window.quadro=function(t){
   // refletores acendem
-  // refletores: acendem um a um e depois balançam e piscam na batida da música
-  let kb=-1,pB=0,flash=0;
-  if(BAT){const bt=BAT.batidas_ms;while(kb+1<bt.length&&bt[kb+1]<=t)kb++;
-    if(kb>=0){const prox=bt[kb+1]||bt[kb]+400;pB=(t-bt[kb])/(prox-bt[kb]);flash=(BAT.forca[kb]||.6)*Math.exp(-(t-bt[kb])/150)}}
-  const amp=BAT?11*seg(t,1800,2800):0;
-  L.luzes.forEach((l,i)=>{const t0=300+i*350;const on=seg(t,t0,t0+250);const pisca=(t>t0&&t<t0+420)?(Math.sin((t-t0)/18)>0?1:.35):1;
-    const dir=(i%2?-1:1);const giro=kb>=0?amp*dir*Math.sin(Math.PI*(kb+pB)/2):0;
-    const im=$('rf'+i);im.style.setProperty('--b',(Math.min(1.6,(.25+.75*l.b*on*pisca)*(1+.45*flash))).toFixed(3));
+  // refletores coreografados com a música (ver batidas.json):
+  // abertura: cada batida acende um refletor (1-2-3-1-2-3, o 4º fica de fora) · pêndulo até a voz ·
+  // na voz os 4 viram para o rosto · na agenda alternam em pares, devagar, sem balançar · no resumo, todos no rosto de novo
+  const bt=BAT?BAT.batidas_ms:[300,700,1100,1500,1900,2300];
+  const nI=BAT?(BAT.intro_batidas||6):6, VOZ=BAT?(BAT.voz_ms||bt[nI-1]+450):2750, B6=bt[nI-1];
+  let kb=-1;while(kb+1<bt.length&&bt[kb+1]<=t)kb++;
+  const pulso=kb>=0?Math.exp(-(t-bt[kb])/160):0;
+  const alvo=L.alvo||{x:918,y:618};
+  const emDiasL=t>=R.intro&&t<T_FIM, dk=Math.floor((t-R.intro)/R.dia);
+  const noRosto=F==='reels'?(t<R.intro?seg(t,VOZ,VOZ+500):0)+(t>=T_FIM?seg(t,T_FIM,T_FIM+800):0):0;
+  const solta=t>=R.intro&&t<R.intro+600?1-seg(t,R.intro,R.intro+600):0;
+  L.luzes.forEach((l,i)=>{
+    let luz=1,giro=0;
+    if(F==='reels'){
+      if(t<B6){ // uma de cada vez na batida
+        luz=.12; for(let j=0;j<nI-1;j++){if(j%3===i&&t>=bt[j])luz=Math.max(luz,.25+.75*Math.exp(-(t-bt[j])/260))}
+      }else if(t<VOZ){ // pêndulo: vai para frente e volta
+        luz=.85; giro=14*Math.sin(2*Math.PI*(t-B6)/(VOZ-B6))*(i<2?1:-1);
+      }else if(emDiasL){ // alterna em pares, devagar
+        const par=dk%2, ligado=(i%2===par);const tr=seg(t-R.intro-dk*R.dia,0,500);
+        const antes=dk>0?(i%2===((dk-1)%2)):true; const v1=ligado?1:.35, v0=antes?1:.35;
+        luz=(v0+(v1-v0)*tr)*(1+.08*pulso);
+      }else{luz=1+.06*pulso}
+      // mira no rosto
+      const lx=l.f?l.f.x:l.x, ly=l.f?l.f.y:l.y;
+      const mira=-Math.atan2(alvo.x-lx,alvo.y-ly)*180/Math.PI-(l.f?l.f.r:0);
+      giro+=mira*Math.max(noRosto,solta*1);
+    }
+    const im=$('rf'+i);im.style.setProperty('--b',Math.min(1.4,luz).toFixed(3));
     im.style.transform=`rotate(${90+l.r+giro}deg) scaleY(-1)`;
-    const f=$('fx'+i);if(f){f.style.opacity=Math.min(1,l.f.o*seg(t,t0+100,t0+700)*pisca*(.85+.5*flash)).toFixed(3);f.style.transform=`rotate(${l.f.r+giro*1.6}deg)`}});
-  (L.pocas||[]).forEach((c,i)=>{$('pc'+i).style.opacity=(seg(t,900+i*700,1900+i*700)*(.8+.4*flash)).toFixed(3)});
+    const f=$('fx'+i);if(f){f.style.opacity=Math.min(1,l.f.o*Math.max(0,(luz-.1)/.9)*(F==='reels'?1.15:1)).toFixed(3);f.style.transform=`rotate(${l.f.r+giro}deg)`}});
+  (L.pocas||[]).forEach((c,i)=>{$('pc'+i).style.opacity=(F==='reels'?seg(t,VOZ,VOZ+600):1).toFixed(3)});
   // foto
   set($('foto'),seg(t,2600,3800),(1-seg(t,2600,3800))*80);
   // intro
