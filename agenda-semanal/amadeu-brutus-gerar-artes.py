@@ -24,7 +24,7 @@ try:
     b = p.chromium.launch(executable_path=chrome, args=["--allow-file-access-from-files"]) if chrome else p.chromium.launch(args=["--allow-file-access-from-files"])
     for f in modos:
         w, h = DIM[f]
-        pg = b.new_page(viewport={"width": w, "height": h})
+        pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
         pg.goto(f"file://{tmp}?f={f}&d={d}")
         dur = pg.evaluate("montar()")
         if f != "reels":
@@ -34,11 +34,11 @@ try:
             fps = 30; n = int(dur / 1000 * fps)
             for i in range(n):
                 pg.evaluate(f"quadro({i * 1000 / fps})")
-                pg.screenshot(path=str(fr / f"{i:04d}.jpg"), type="jpeg", quality=90)
+                pg.screenshot(path=str(fr / f"{i:04d}.jpg"), type="jpeg", quality=95)
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(fr / "%04d.jpg")]
             if audio:
                 cmd += ["-i", audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-af", f"afade=t=out:st={dur/1000-1.5}:d=1.5", "-shortest"]
-            cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(saida / f"{nome} reels.mp4")]
+            cmd += ["-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(saida / f"{nome} reels.mp4")]
             subprocess.run(cmd, check=True); shutil.rmtree(fr)
             pg.evaluate(f"quadro({dur - 300})")
             pg.screenshot(path=str(saida / f"{nome} reels capa.png"))
