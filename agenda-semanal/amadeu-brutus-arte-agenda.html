@@ -100,7 +100,7 @@ const NOMES={'Segunda-feira':'Segunda','Terça-feira':'Terça','Quarta-feira':'Q
 const ddmm=d=>d.slice(8,10)+'/'+d.slice(5,7);
 const dias=[];AG.shows.forEach(s=>{let g=dias.find(x=>x.data===s.data);if(!g){g={data:s.data,nome:NOMES[s.dia]||s.dia,shows:[]};dias.push(g)}g.shows.push(s)});
 const nomeArte=s=>s.nome_arte||s.local;
-const endArte=s=>s.endereco_arte||[s.endereco,s.bairro?s.bairro+', '+s.cidade:s.cidade].join(' · ');
+const endArte=s=>s.endereco_arte||[s.endereco,[s.bairro,s.cidade].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
 
 /* medidas por formato */
 const L={
@@ -134,7 +134,7 @@ dias.forEach(g=>{
   const b=document.createElement('div');b.className='bloco d';
   b.style.fontSize=px(L.lista.fs);b.style.padding=`${L.lista.padT}px 0 ${L.lista.padB}px`;
   b.innerHTML=`<div class="dia"><span>${up(g.nome)}</span><span class="v">${ddmm(g.data)}</span></div>`+
-    g.shows.map(s=>`<div class="sh" style="margin-top:${L.lista.gap}px"><span class="v">${s.hora}</span><span>${up(nomeArte(s))}</span></div>`).join('');
+    g.shows.map(s=>`<div class="sh" style="margin-top:${L.lista.gap}px">${s.hora?`<span class="v">${s.hora}</span>`:''}<span>${up(nomeArte(s))}</span></div>`).join('');
   b.querySelector('.dia').style.marginBottom=px(L.lista.gap+2);
   lista.appendChild(b)});
 lista.lastChild.style.borderBottom='2px solid var(--linha)';
@@ -150,7 +150,7 @@ const DUR=T_FIM+R.fim;
 window.DURACAO=DUR;
 if(F==='reels'){
   $('intro').hidden=false;$('cena').hidden=false;$('faixa').hidden=false;
-  $('i-4').textContent=`${AG.shows.length} shows · ${dias.length} dias de palco`;
+  const nShows=AG.shows.filter(s=>!s.privado).length;$('i-4').textContent=`${nShows} shows · ${dias.length} dias de palco`;
   const fx=$('faixa');const x0=70,x1=1010,yF=1520,step=(x1-x0)/dias.length;
   fx.innerHTML=`<div class="trilho" style="left:${x0}px;top:${yF}px;width:${x1-x0}px"></div><div class="prog" id="prog" style="left:${x0}px;top:${yF-1}px;width:0"></div>`+
    dias.map((g,i)=>`<div class="it" id="it${i}" style="left:${x0+step*i+step/2-60}px;top:${yF+22}px"><small>${up(g.nome.slice(0,3))}</small><span>${g.data.slice(8,10)}</span></div>`).join('');
@@ -210,7 +210,7 @@ window.quadro=function(t){
   if(emDias){
     const g=dias[k];const tl=t-R.intro-k*R.dia;
     if(k!==diaAtual){diaAtual=k;$('c-dia').textContent=up(g.nome);$('c-data').textContent=ddmm(g.data);
-      $('c-cartao').innerHTML=g.shows.map(s=>`<div class="lin"><div class="h">${s.hora}</div><div><div class="n">${nomeArte(s)}</div><div class="e">${endArte(s)}</div></div></div>`).join('')}
+      $('c-cartao').innerHTML=g.shows.map(s=>`<div class="lin"><div class="h">${s.hora||''}</div><div><div class="n">${nomeArte(s)}</div>${endArte(s)?`<div class="e">${endArte(s)}</div>`:''}</div></div>`).join('')}
     const out=1-seg(tl,3550,3950);
     set($('c-dia'),seg(tl,0,500)*out,(1-seg(tl,0,500))*-90);
     set($('c-data'),seg(tl,180,700)*out,(1-seg(tl,180,700))*-90);

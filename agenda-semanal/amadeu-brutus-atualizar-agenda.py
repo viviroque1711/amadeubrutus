@@ -24,7 +24,8 @@ def ddmm(s):
 
 
 def lugar(s):
-    return f'{s["endereco"]} · {s["bairro"] + ", " if s.get("bairro") else ""}{s["cidade"]}'
+    loc = ", ".join(x for x in [s.get("bairro"), s.get("cidade")] if x)
+    return " · ".join(x for x in [s.get("endereco"), loc] if x)
 
 
 def esc(t):
@@ -34,7 +35,7 @@ def esc(t):
 def cidades():
     c = []
     for s in publicos:
-        if s["cidade"] not in c:
+        if s.get("cidade") and s["cidade"] not in c:
             c.append(s["cidade"])
     return ", ".join(c[:-1]) + " e " + c[-1] if len(c) > 1 else c[0]
 
@@ -49,11 +50,12 @@ t = p.read_text(encoding="utf-8")
 itens = []
 for s in shows:
     cls = "ab-show ab-show-privado" if s.get("privado") else "ab-show"
-    hora = s.get("hora_texto") or s["hora"]
+    hora = s.get("hora_texto") or s.get("hora") or ""
+    dt = f'{s["data"]}T{s["hora"]}-03:00' if s.get("hora") else s["data"]
     itens.append(
         f'      <li class="{cls}" data-dia="{s["data"]}"><div class="ab-data"><strong>{ddmm(s)}</strong><span>{curto(s)}</span></div>'
         f'<div class="ab-local"><h3>{esc(s["local"])}</h3><p>{esc(lugar(s) if not s.get("privado") else s.get("detalhe", ""))}</p></div>'
-        f'<time class="ab-hora" datetime="{s["data"]}T{s["hora"]}-03:00">{hora}</time></li>'
+        f'<time class="ab-hora" datetime="{dt}">{hora}</time></li>'
     )
 novo = '<ol class="ab-shows">\n' + "\n".join(itens) + "\n    </ol>"
 t, n1 = re.subn(r'<ol class="ab-shows">.*?</ol>', lambda m: novo, t, count=1, flags=re.S)
@@ -69,16 +71,16 @@ for s in publicos:
         "@type": "MusicEvent",
         "@id": f'{SITE}/#show-{s["data"]}-{s["hora"].replace(":", "")}',
         "name": f'Amadeu Brutus ao vivo · {s["local"]}',
-        "description": f'Show ao vivo de Amadeu Brutus, cantor, músico e compositor de pop e rock, no {s["local"]}, em {s["cidade"]}.',
+        "description": f'Show ao vivo de Amadeu Brutus, cantor, músico e compositor de pop e rock, no {s["local"]}' + (f', em {s["cidade"]}.' if s.get("cidade") else '.'),
         "startDate": ini.strftime("%Y-%m-%dT%H:%M:00-03:00"),
         "endDate": fim.strftime("%Y-%m-%dT%H:%M:00-03:00"),
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "performer": {"@id": f"{SITE}/#artista"},
         "organizer": {"@id": f"{SITE}/#artista"},
-        "location": {"@type": "Place", "name": s["local"], "address": {
-            "@type": "PostalAddress", "streetAddress": s["endereco"], "addressLocality": s["cidade"],
-            "addressRegion": "SP", "addressCountry": "BR"}},
+        "location": {"@type": "Place", "name": s["local"], **({"address": {k: v for k, v in {
+            "@type": "PostalAddress", "streetAddress": s.get("endereco"), "addressLocality": s.get("cidade"),
+            "addressRegion": "SP", "addressCountry": "BR"}.items() if v}} if s.get("endereco") or s.get("cidade") else {})},
         "image": f"{SITE}/public/images/amadeu-brutus-foto-agenda-de-shows.jpeg",
         "url": f"{SITE}/#proximos-shows",
     })
@@ -91,9 +93,9 @@ p = repo / "shows.html"
 t = p.read_text(encoding="utf-8")
 li = []
 for s in shows:
-    hora = s.get("hora_texto") or s["hora"]
+    hora = s.get("hora_texto") or s.get("hora") or ""
     sub = s.get("detalhe", "") if s.get("privado") else lugar(s)
-    li.append(f'<li class="show" data-dia="{s["data"]}"><b>{ddmm(s)}</b><span>{curto(s)} · {hora}</span><h2>{esc(s["local"])}</h2><p>{esc(sub)}</p></li>')
+    li.append(f'<li class="show" data-dia="{s["data"]}"><b>{ddmm(s)}</b><span>{curto(s) + (" · " + hora if hora else "")}</span><h2>{esc(s["local"])}</h2><p>{esc(sub)}</p></li>')
 t, n3 = re.subn(r'<ol class="agenda">.*?</ol>', lambda m: '<ol class="agenda">' + "".join(li) + "</ol>", t, count=1, flags=re.S)
 t, n4 = re.subn(r'Agenda de shows de Amadeu Brutus de [^"]*?\. Peça um orçamento para shows e eventos\.', lambda m: desc, t)
 t, n5 = re.subn(r'(<p class="lead">Agenda da semana de )[^<]*?( de \d{4}\. Agenda sujeita a alterações\.</p>)',
