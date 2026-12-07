@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amadeu Brutus · Vinheta, Canvas e thumbnails (prévia)</title>
+<style>
+/* VOICE: palco de show, escuro e quente. IDEA: o nome do site acendendo como num show.
+   PICTURE: as próprias peças rodando. COLOUR/TYPE: preto, creme, vermelho #ff263d e fogo; Anton + Inter.
+   LAYOUT: uma peça por banda, notas no fim. */
+@font-face{font-family:Anton;src:url(data:font/woff2;base64,{{ANTON}}) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;src:url(data:font/woff2;base64,{{INTER400}}) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;src:url(data:font/woff2;base64,{{INTER800}}) format("woff2")}
+:root{--preto:#000;--vermelho:#ff263d;--creme:#f6f0e6;--cinza:#a3a3aa}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#070708;color:var(--creme);font-family:Inter,Arial,sans-serif;line-height:1.5;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 24px 96px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,6vw,68px);line-height:.95}
+.lead{color:var(--cinza);max-width:720px;margin-top:16px;font-size:17px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;margin:72px 0 6px}
+h2 small{font-family:Inter;font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--vermelho);display:block;margin-bottom:6px}
+.spec{color:var(--cinza);font-size:15px;max-width:780px;margin-bottom:22px}
+.frame{position:relative;overflow:hidden;background:#000;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.frame .stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:14px;color:var(--cinza);font-size:13px;flex-wrap:wrap}
+button{font:800 13px Inter,Arial;letter-spacing:.06em;color:var(--creme);background:transparent;border:2px solid var(--vermelho);padding:10px 18px;min-height:44px;border-radius:999px;cursor:pointer}
+button:hover,button:focus-visible{background:var(--vermelho);outline:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid figure{margin:0}
+.grid figcaption{color:var(--cinza);font-size:13px;margin-top:8px;overflow-wrap:anywhere}
+.canvas-box{width:min(380px,100%);aspect-ratio:9/16}
+.canvas-box video{width:100%;height:100%;object-fit:cover;display:block}
+.notes{margin-top:72px;border-top:2px solid rgba(255,255,255,.15);padding-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px;font-size:15px;color:var(--cinza)}
+.notes b{color:var(--creme);display:block;font-weight:800;margin-bottom:4px}
+
+/* ---------- palco ---------- */
+.stage{background:#000;overflow:hidden;color:var(--creme)}
+.stage .neb{position:absolute;inset:0;pointer-events:none}
+.stage .foto{position:absolute;pointer-events:none}
+.stage .foto img{display:block;height:100%;width:auto;filter:contrast(1.06) saturate(.92);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%),linear-gradient(0deg,transparent 0%,#000 22%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 16%),linear-gradient(0deg,transparent 0%,#000 22%);mask-composite:intersect}
+.stage .foto.mont img{object-position:50% 30%;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 97%),linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%) !important;-webkit-mask-composite:source-in !important;mask-image:linear-gradient(180deg,#000 66%,transparent 97%),linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%) !important;mask-composite:intersect !important;filter:contrast(1.05) saturate(.95) drop-shadow(0 0 26px rgba(255,38,61,.25)) !important}
+.stage .foto.abs img{filter:contrast(1.08) saturate(.85) brightness(.95);-webkit-mask-image:radial-gradient(ellipse 42% 58% at 54% 32%,#000 35%,rgba(0,0,0,.6) 62%,transparent 92%);mask-image:radial-gradient(ellipse 42% 58% at 54% 32%,#000 35%,rgba(0,0,0,.6) 62%,transparent 92%);-webkit-mask-composite:source-over;mask-composite:add}
+.stage .ref{position:absolute;pointer-events:none;transform-origin:50% 30%}
+.stage .ref img{width:100%;display:block}
+.stage .beam{position:absolute;transform-origin:50% 0;mix-blend-mode:screen;pointer-events:none;filter:blur(10px)}
+.stage .beam::before{content:"";position:absolute;inset:0;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(255,250,240,.8) 0%,rgba(255,238,228,.32) 34%,rgba(255,225,215,.09) 74%,transparent 100%)}
+.stage .poca{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(255,240,230,.2),rgba(255,50,64,.08) 45%,transparent 70%)}
+.stage canvas{position:absolute;inset:0;pointer-events:none}
+.stage canvas.po{mix-blend-mode:screen}
+.stage .flash{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,255,255,.5),transparent 70%);opacity:0;mix-blend-mode:screen;pointer-events:none}
+.stage .grao{position:absolute;inset:-50%;opacity:.07;pointer-events:none;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.stage .vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 80% at 50% 45%,transparent 55%,rgba(0,0,0,.85) 100%)}
+.stage .d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88;text-shadow:0 4px 24px rgba(0,0,0,.9)}
+.stage .t{position:absolute;white-space:nowrap}
+.stage .vazado{color:rgba(255,255,255,.14);-webkit-text-stroke:3px #fff;text-shadow:0 0 26px rgba(255,240,215,.3)}
+.stage .v{color:var(--vermelho)}
+.stage .linha{position:absolute;height:6px;background:var(--vermelho);box-shadow:0 0 24px rgba(255,38,61,.7)}
+.stage .kick{font-family:Inter;font-weight:800;text-transform:uppercase}
+.stage .logo{position:absolute;pointer-events:none}
+.stage .logo img{width:100%;display:block}
+.stage .halo{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,120,40,.55),rgba(255,38,61,.25) 40%,transparent 70%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Amadeu Brutus<br>no palco, em movimento</h1>
+  <p class="lead">Versão 2. A vinheta termina com uma montagem de shows dele cortando na batida, com a assinatura do site: AMADEU vazado, BRUTUS em fogo e o logo pequeno no canto. A foto do violão entra nas thumbs e o vídeo ao vivo dele vira o Canvas.</p>
+
+  <h2><small>01 · Vinheta de abertura, 7 s</small>O Brutus pega fogo, e o show começa</h2>
+  <p class="spec">Os 4 refletores acendem um a um, como no site. O nome aparece igual ao topo do site e o fogo sobe por dentro de BRUTUS. O nome começa no alto; no grito do refrão (3:25) ele desce para a parte de baixo e a foto da primeira dobra do site surge acima, sem fundo. O logo entra pequeno no canto direito com @amadeubrutus.</p>
+  <div class="frame" id="f-vin" style="aspect-ratio:16/9"></div>
+  <div class="ctl"><button type="button" data-r="vin">▶ Rever sem som</button><span id="tc-vin"></span></div>
+  <p class="spec" style="margin:22px 0 10px">Com som: refrão da autoral “Até onde meus olhos podem ver” (3:21 a 3:28), com cada luz e entrada amarrada numa batida.</p>
+  <div class="ctl"><button type="button" data-a="a1">▶ Ver com o refrão</button></div>
+  <audio id="a1" src="data:audio/mp4;base64,{{R1}}" preload="auto"></audio>
+
+  <h2><small>02 · Formatos verticais</small>Reels, Shorts, TikTok e Spotify Canvas</h2>
+  <p class="spec">À esquerda, a vinheta em 9:16 para Reels, Shorts e TikTok, com o nome mais alto e o logo centralizado para não ficar embaixo dos botões nem da legenda. À direita, o Canvas do Spotify: 8 s do vídeo ao vivo que você mandou, com a cor puxada para o vermelho do palco, sem texto, e o fim emendado no começo.</p>
+  <div class="row">
+    <div class="frame" id="f-vinv" style="width:min(380px,100%);aspect-ratio:9/16"></div>
+    <div class="frame canvas-box"><video src="data:video/mp4;base64,{{CANVAS}}" autoplay muted loop playsinline></video></div>
+  </div>
+  <div class="ctl"><button type="button" data-r="vinv">▶ Rever 9:16</button></div>
+
+  <h2><small>03 · Molde de thumbnail, 1280×720</small>Identidade fixa para o canal</h2>
+  <p class="spec">Foto do violão recortada e absorvida pelo palco à direita, dois refletores sobre o rosto, título em Anton com a segunda linha em vermelho, a assinatura AMADEU BRUTUS, o tipo do vídeo e o logo no canto inferior esquerdo (o direito fica livre para a duração do YouTube). Muda só o texto e a foto.</p>
+  <div class="grid">
+    <figure><div class="frame thumb" style="aspect-ratio:16/9" data-l1="LAST" data-l2="KISS" data-tag="Ao vivo"></div><figcaption>amadeu-brutus-thumb-last-kiss-ao-vivo.jpg</figcaption></figure>
+    <figure><div class="frame thumb" style="aspect-ratio:16/9" data-l1="FIX" data-l2="YOU" data-tag="Voz e violão"></div><figcaption>amadeu-brutus-thumb-fix-you-voz-e-violao.jpg</figcaption></figure>
+    <figure><div class="frame thumb" style="aspect-ratio:16/9" data-l1="ATÉ ONDE MEUS" data-l2="OLHOS PODEM VER" data-tag="Autoral" data-small="1" data-foto="empe"></div><figcaption>amadeu-brutus-thumb-ate-onde-meus-olhos-podem-ver.jpg</figcaption></figure>
+  </div>
+
+  <h2><small>04 · Capas de Reels e Shorts, 1080×1920</small>O mesmo molde, em pé</h2>
+  <p class="spec">Mesma identidade das thumbs do YouTube: palco, refletores, foto de estúdio recortada, título em Anton com a segunda linha em vermelho, tipo do vídeo e logo. Tudo que importa fica no miolo 3:4, que é o recorte que o Instagram mostra no perfil.</p>
+  <div class="grid">
+    <figure><div class="frame capa" style="aspect-ratio:9/16" data-l1="LAST" data-l2="KISS" data-tag="Ao vivo"></div><figcaption>amadeu-brutus-capa-reels-last-kiss-ao-vivo.jpg</figcaption></figure>
+    <figure><div class="frame capa" style="aspect-ratio:9/16" data-l1="FIX" data-l2="YOU" data-tag="Voz e violão"></div><figcaption>amadeu-brutus-capa-reels-fix-you-voz-e-violao.jpg</figcaption></figure>
+    <figure><div class="frame capa" style="aspect-ratio:9/16" data-l1="ATÉ ONDE MEUS" data-l2="OLHOS PODEM VER" data-tag="Autoral" data-small="1" data-foto="empe"></div><figcaption>amadeu-brutus-capa-reels-ate-onde-meus-olhos-podem-ver.jpg</figcaption></figure>
+  </div>
+
+  <div class="notes">
+    <div><b>Fotos usadas</b>Só material dele, sempre sem fundo: fotos de show (vinheta), fotos de estúdio (thumbs) e o vídeo ao vivo (Canvas). A imagem da TV fica de fora: tem o logo do SBT e a hashtag do programa.</div>
+    <div><b>Assinatura do nome</b>Igual ao site: AMADEU vazado com contorno branco, BRUTUS cheio. Na vinheta o BRUTUS ganha o fogo. O logo vai em todas as peças, menos no Canvas do Spotify, que não aceita logo.</div>
+    <div><b>Entrega final</b>Com sua aprovação: vinheta em MP4 16:9 e 9:16, Canvas em MP4 8 s, thumbs em JPG, todos com o nome amadeu-brutus-… no Drive.</div>
+  </div>
+</div>
+
+<script>
+{
+const FOTO="data:image/webp;base64,{{VIOLAO}}", PALCO="data:image/webp;base64,{{PALCO}}", EMPE="data:image/webp;base64,{{EMPE}}", SHOWS=["data:image/webp;base64,{{SHERO}}"], REF="data:image/webp;base64,{{REF}}", LOGO="data:image/png;base64,{{LOGO}}";
+const TAU=Math.PI*2, cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)}, eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function el(tag,cls,parent,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(parent)parent.appendChild(e);return e}
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+
+/* ruído de valor para o fogo */
+function hash(i,j){let h=(i*374761393+j*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295}
+function noise(x,y){const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+  const a=hash(i,j),b=hash(i+1,j),c=hash(i,j+1),d=hash(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y){let s=0,a=.5;for(let o=0;o<4;o++){s+=a*noise(x,y);x*=2.03;y*=2.03;a*=.5}return s}
+const PAL=[[0,[40,0,4]],[.28,[120,2,14]],[.48,[255,38,61]],[.66,[255,110,26]],[.82,[255,190,70]],[1,[255,246,220]]];
+function pal(v){v=cl(v);for(let k=1;k<PAL.length;k++)if(v<=PAL[k][0]){const[a,ca]=PAL[k-1],[b,cb]=PAL[k],f=(v-a)/(b-a);return[ca[0]+(cb[0]-ca[0])*f,ca[1]+(cb[1]-ca[1])*f,ca[2]+(cb[2]-ca[2])*f]}return PAL[PAL.length-1][1]}
+
+function buildStage(W,H,cfg){
+  const s=el('div','stage');s.style.width=W+'px';s.style.height=H+'px';
+  const neb=el('div','neb',s);
+  let foto=null,fi=null;
+  if(cfg.foto){foto=el('div','foto'+(cfg.foto.cls?' '+cfg.foto.cls:''),s);fi=el('img','',foto);fi.src=cfg.foto.src||FOTO;Object.assign(foto.style,{left:cfg.foto.x+'px',top:cfg.foto.y+'px',height:cfg.foto.h+'px'})}
+  const pocas=cfg.spots.map(sp=>{const p=el('div','poca',s);Object.assign(p.style,{left:(sp.tx-sp.pw/2)+'px',top:(sp.ty-sp.pw*.18)+'px',width:sp.pw+'px',height:(sp.pw*.36)+'px'});return p});
+  const beams=cfg.spots.map(sp=>{const b=el('div','beam',s);const len=Math.hypot(sp.tx-sp.x,sp.ty-sp.y)*1.12;const w=len*sp.spread;
+    Object.assign(b.style,{left:(sp.x-w/2)+'px',top:sp.y+'px',width:w+'px',height:len+'px'});b._base=Math.atan2(sp.x-sp.tx,sp.ty-sp.y)*180/Math.PI;return b});
+  const cv=el('canvas','po',s);cv.width=W;cv.height=H;
+  const refs=cfg.spots.map(sp=>{const r=el('div','ref',s);const rw=cfg.rw;Object.assign(r.style,{width:rw+'px',left:(sp.x-rw/2)+'px',top:(sp.y-rw*.55)+'px'});const im=el('img','',r);im.src=REF;if(sp.x>W/2)im.style.transform='scaleX(-1)';return r});
+  const flash=el('div','flash',s);
+  const layer=el('div','',s);layer.style.cssText='position:absolute;inset:0';
+  el('div','vin',s);el('div','grao',s);
+  const R=rng(cfg.seed||7);const dust=Array.from({length:cfg.dust||160},()=>({x:R()*W,y:R()*H,r:.8+R()*2.6,a:.25+R()*.6,ph:R()*TAU,ax:10+R()*40,ay:20+R()*70}));
+  return {s,neb,foto,fi,pocas,beams,refs,flash,layer,cv,ctx:cv.getContext('2d'),dust,W,H,cfg};
+}
+function paintStage(S,t,lv,sw){
+  const {cfg,W,H}=S;
+  cfg.spots.forEach((sp,i)=>{const L=lv[i];S.beams[i].style.opacity=L*.95;S.beams[i].style.transform=`rotate(${S.beams[i]._base+sw[i]}deg)`;
+    S.pocas[i].style.opacity=L;S.pocas[i].style.transform=`translateX(${-Math.tan(sw[i]*Math.PI/180)*(sp.ty-sp.y)}px)`;
+    S.refs[i].style.filter=`brightness(${.25+L*1.1}) drop-shadow(0 0 ${8+L*30}px rgba(255,255,255,${L*.35}))`;S.refs[i].style.transform=`rotate(${sw[i]*.6}deg)`});
+  const tot=lv.reduce((a,b)=>a+b,0)/lv.length;
+  S.neb.style.background=`radial-gradient(ellipse 55% 45% at ${cfg.neb.x}% ${cfg.neb.y}%,rgba(140,8,18,${.55*tot}),transparent 70%),radial-gradient(ellipse 80% 40% at 50% 100%,rgba(100,0,10,${.5*tot}),transparent 75%)`;
+  const c=S.ctx;c.clearRect(0,0,W,H);
+  S.dust.forEach(d=>{const x=d.x+Math.sin(t*.8+d.ph)*d.ax, y=d.y+Math.cos(t*.8+d.ph)*d.ay;
+    let inb=0;cfg.spots.forEach((sp,i)=>{const ang=(Math.atan2(x-sp.x,y-sp.y)*180/Math.PI)+(S.beams[i]._base+sw[i]);const half=Math.atan(sp.spread/2)*180/Math.PI;if(y>sp.y&&Math.abs(ang)<half)inb=Math.max(inb,lv[i]*(1-Math.abs(ang)/half))});
+    const a=d.a*(.08+inb*.92)*(.6+.4*Math.sin(t*3+d.ph));if(a<.02)return;
+    c.beginPath();c.fillStyle=`rgba(255,240,230,${a})`;c.arc(x,y,d.r,0,TAU);c.fill()});
+}
+
+/* BRUTUS com fogo dentro das letras, desenhado em canvas */
+function fireText(S,cx,top,fs){
+  const W=S.W,H=S.H;const cv=el('canvas','',S.layer);cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const cell=4;let box=null,small=null,sc=null;
+  function measure(){c.font=`${fs}px Anton`;const m=c.measureText('BRUTUS');const w=m.width;
+    box={x:cx-w/2-fs*.1,y:top-fs*.55,w:w+fs*.2,h:fs*1.5};
+    small=document.createElement('canvas');small.width=Math.ceil(box.w/cell);small.height=Math.ceil(box.h/cell);sc=small.getContext('2d')}
+  const R=rng(21);const emb=Array.from({length:70},()=>({x:R(),d:R(),sp:.5+R()*.9,dr:(R()-.5)*90,r:1.2+R()*2.6,life:.9+R()*1.1}));
+  /* lvC: creme (0..1)  lvF: fogo (0..1, sobe de baixo)  emb: faíscas  alpha: opacidade geral */
+  function draw(t,lvC,lvF,lvE,alpha,scale){
+    if(!box)measure();c.clearRect(0,0,W,H);if(alpha<=0)return;
+    c.save();c.globalAlpha=alpha;c.translate(cx,top+fs*.4);c.scale(scale,scale);c.translate(-cx,-(top+fs*.4));
+    c.font=`${fs}px Anton`;c.textAlign='center';c.textBaseline='alphabetic';const base=top+fs*.8;
+    /* brilho quente atrás */
+    if(lvF>0){c.save();c.shadowColor=`rgba(255,60,30,${.85*lvF})`;c.shadowBlur=70;c.fillStyle=`rgba(255,60,30,${.35*lvF})`;c.fillText('BRUTUS',cx,base);c.restore()}
+    /* base creme como no site */
+    c.save();c.shadowColor='rgba(255,236,205,.35)';c.shadowBlur=30;c.fillStyle=`rgba(246,240,230,${lvC})`;c.fillText('BRUTUS',cx,base);c.restore();
+    if(lvF>0){
+      const sw=small.width,sh=small.height,img=sc.createImageData(sw,sh),d=img.data;
+      const yT=(base-fs*.83-box.y)/cell,yB=(base-box.y)/cell;
+      for(let j=0;j<sh;j++){const v=cl((j-yT)/(yB-yT));const front=1-lvF*1.25;
+        for(let i=0;i<sw;i++){
+          const x=i*cell,y=j*cell;
+          let n=fbm(x*.022,y*.009+t*3.2)*.75+fbm(x*.05+11,y*.02+t*5.5)*.35+fbm(x*.11+3,y*.05+t*8)*.15;
+          let f=n*1.6-(1-v)*.85+.2;
+          f*=cl((v-front)*4+.25);
+          f=f<.08?.08:f;
+          const k=(j*sw+i)*4,[r,g,b]=pal(f);d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=255}}
+      sc.putImageData(img,0,0);
+      const tmp=draw.tmp||(draw.tmp=document.createElement('canvas'));tmp.width=W;tmp.height=H;const tc=tmp.getContext('2d');
+      tc.imageSmoothingEnabled=true;tc.drawImage(small,box.x,box.y,box.w,box.h);
+      tc.globalCompositeOperation='destination-in';tc.font=`${fs}px Anton`;tc.textAlign='center';tc.fillText('BRUTUS',cx,base);
+      c.globalAlpha=alpha*cl(lvF*2.5);c.drawImage(tmp,0,0);c.globalAlpha=alpha;
+      /* contorno creme fino para a letra continuar legível */
+      c.lineWidth=2.5;c.strokeStyle=`rgba(255,236,205,${.55*lvF})`;c.strokeText('BRUTUS',cx,base);
+    }
+    if(lvE>0){c.globalCompositeOperation='lighter';
+      emb.forEach(e=>{const per=e.life;const age=((t*e.sp+e.d*per)%per)/per;const x=box.x+box.w*(.08+.84*e.x)+Math.sin(age*6+e.d*9)*e.dr*.3;const y=base-fs*.7-age*fs*1.1;
+        const a=lvE*(1-age)*(age<.1?age*10:1);if(a<.02)return;c.beginPath();c.fillStyle=`rgba(255,${150+80*(1-age)|0},60,${a})`;c.arc(x,y,e.r*(1-age*.5),0,TAU);c.fill()});
+      c.globalCompositeOperation='source-over'}
+    c.restore();
+  }
+  return draw;
+}
+
+/* ---------- VINHETA ---------- */
+function makeVinheta(W,H,vert){
+  const cx=W/2;
+  const fs=vert?250:300, top=vert?H*.58:H*.64;
+  /* fotos acima do nome: a base da foto some antes do AMADEU, para o nome ficar limpo */
+  const ph=vert?H*.46:H*.5, pw=ph;
+  const fx=cx-pw/2, fy=vert?H*.08:H*.035;
+  const face={x:cx,y:fy+ph*.34};
+  const cfg={neb:{x:50,y:40},rw:vert?170:190,seed:vert?3:5,dust:vert?200:240,
+    spots:[{x:W*.12,y:vert?110:100,tx:cx-W*.12,ty:top+fs*.3,spread:.30,pw:560},{x:W*.35,y:70,tx:face.x-W*.03,ty:face.y+ph*.04,spread:.24,pw:380},{x:W*.65,y:70,tx:face.x+W*.02,ty:face.y+ph*.02,spread:.22,pw:360},{x:W*.88,y:vert?110:100,tx:cx+W*.12,ty:top+fs*.3,spread:.30,pw:560}]};
+  const S=buildStage(W,H,cfg);const L=S.layer;
+  /* montagem de shows: corta na batida, cada foto com zoom lento */
+  const mont=SHOWS.map(src=>{const f=document.createElement('div');f.className='foto abs mont';Object.assign(f.style,{left:fx+'px',top:fy+'px',width:pw+'px',height:ph+'px',opacity:0});
+    const im=el('img','',f);im.src=src;Object.assign(im.style,{width:'100%',height:'100%',objectFit:'cover'});S.s.insertBefore(f,S.pocas[0]);return {f,im}});
+  /* o nome começa no alto e desce para baixo quando a foto aparece */
+  const topHi=vert?H*.42:H*.42, drop=top-topHi;
+  const am=el('div','t d vazado',L,'AMADEU');Object.assign(am.style,{left:0,right:0,textAlign:'center',top:(topHi-fs*.62)+'px',fontSize:(fs*.56)+'px',letterSpacing:'.06em'});
+  const fire=fireText(S,cx,topHi,fs);const fcv=L.lastChild;
+  const lw=vert?170:200;const lg=el('div','logo',L);const li=el('img','',lg);li.src=LOGO;
+  const at=el('div','t kick',L,'@amadeubrutus');
+  if(vert){/* Reels e Shorts: botões à direita e legenda embaixo, então o logo fica centralizado logo abaixo do nome */
+    const lt=top+fs*.8+40, lv=120;Object.assign(lg.style,{width:lv+'px',left:(cx-lv/2)+'px',top:lt+'px'});
+    Object.assign(at.style,{left:0,right:0,textAlign:'center',top:(lt+lv*.95+6)+'px',fontSize:'24px'});
+  }else{const lb=56;Object.assign(lg.style,{width:lw+'px',right:'64px',bottom:(lb+34)+'px'});
+    Object.assign(at.style,{right:'56px',bottom:lb+'px',fontSize:'22px',textAlign:'right'});}
+  const D=7, ign=[.37,.75,1.11,1.48], BEAT=.372;
+  function render(t){
+    const out=t>D-.45?cl((D-t)/.45):1;
+    /* depois que a foto aparece, os refletores pulsam e balançam na batida */
+    const pul=t>3.32?Math.exp(-((t-3.32)%BEAT)*9)*.25:0;
+    const lv=ign.map(a=>{const x=t-a;if(x<0)return 0;return(x<.06?1.35:x<.14?.5:x<.22?1.15:1)*out*(1+pul)});
+    const swing=t>3.32?Math.sin((t-3.32)/BEAT*Math.PI/2)*2.2:0;
+    const sw=[0,1,2,3].map(i=>Math.sin(t*1.3+i)*1.5+(1-ease((t-ign[i])/1.2))*(i%2?-8:8)+(i%2?-swing:swing));
+    paintStage(S,t,lv,sw);
+    let fl=0;ign.forEach(a=>{const x=t-a;if(x>=0&&x<.18)fl=Math.max(fl,(1-x/.18)*.55)});
+    const rev=t>3.32&&t<3.72?Math.sin((t-3.32)/.4*Math.PI)*.45:0;S.flash.style.opacity=Math.max(fl,rev);
+    const a1=ease((t-1.85)/.55);am.style.opacity=a1*out;am.style.letterSpacing=(.5-.44*a1)+'em';
+    const aC=eio((t-2.0)/.45);const lvF=eio((t-2.6)/.8);
+    fire(t,aC*(1-lvF),lvF,cl((t-2.8)/.5)*out,out*cl(aC*1.5),1+.04*(1-aC));
+    /* por último, ele em show: 3 fotos cortando a cada 2 batidas a partir do grito (3:25) */
+    const cuts=[3.32];const last=mont.length-1;
+    const dk=eio((t-3.08)/.42);am.style.transform=`translateY(${drop*dk}px)`;fcv.style.transform=`translateY(${drop*dk}px)`;
+    mont.forEach((m,i)=>{const s=cuts[i],e=i<last?cuts[i+1]+.08:99;let o=t<s?0:t<e?1:0;
+      if(i===0)o*=ease((t-s-.12)/.45);if(i>0&&t>=s)o*=ease((t-s)/.12);if(i<last&&t>cuts[i+1])o*=1-ease((t-cuts[i+1])/.08);
+      m.f.style.opacity=o*out;const k=cl((t-s)/(i<last?2*BEAT:3.6));m.im.style.transform=`scale(${1.14-.1*k}) translateX(${(i%2?-1:1)*(1-k)*2}%)`});
+    let cutfl=0;cuts.forEach((c,i)=>{if(i&&t>=c&&t<c+.15)cutfl=Math.max(cutfl,(1-(t-c)/.15)*.35)});S.flash.style.opacity=Math.max(fl,rev,cutfl);
+    const aL=ease((t-5.18)/.5);lg.style.opacity=aL*out;lg.style.transform=`translateY(${(1-aL)*14}px)`;at.style.opacity=ease((t-5.56)/.5)*out;
+  }
+  return {S,render,D};
+}
+
+/* ---------- THUMB ---------- */
+function makeThumb(W,H,d){
+  const alt=d.foto==='empe';
+  const fh=alt?H*1.42:H*1.06,fw=alt?fh*0.837:fh*1000/853;
+  const cfg={foto:alt?{x:W-fw+10,y:H*.04,h:fh,src:EMPE}:{x:W-fw+40,y:H*.02,h:fh},neb:{x:74,y:36},rw:150,seed:9,dust:110,
+    spots:[{x:W*.66,y:60,tx:W*.78,ty:H*.30,spread:.26,pw:300},{x:W*.94,y:70,tx:W*.80,ty:H*.30,spread:.24,pw:280},{x:W*.10,y:60,tx:W*.24,ty:H*.64,spread:.34,pw:520},{x:W*.34,y:50,tx:W*.26,ty:H*.70,spread:.30,pw:460}]};
+  const S=buildStage(W,H,cfg);const L=S.layer;const small=d.small;
+  const fs=small?84:200, y0=small?210:160;
+  const ab=el('div','t kick',L,'AMADEU BRUTUS');Object.assign(ab.style,{left:'70px',top:(y0-48)+'px',fontSize:'30px',letterSpacing:'.2em'});
+  const l1=el('div','t d',L,d.l1);Object.assign(l1.style,{left:'64px',top:y0+'px',fontSize:fs+'px'});
+  const l2=el('div','t d v',L,d.l2);Object.assign(l2.style,{left:'64px',top:(y0+fs*.92)+'px',fontSize:fs+'px'});
+  const ln=el('div','linha',L);Object.assign(ln.style,{left:'70px',top:(y0+fs*1.84+16)+'px',width:'110px'});
+  const tg=el('div','t kick',L,d.tag);Object.assign(tg.style,{left:'200px',top:(y0+fs*1.84)+'px',fontSize:'30px',letterSpacing:'.12em'});
+  const lg=el('div','logo',L);const li=el('img','',lg);li.src=LOGO;Object.assign(lg.style,{width:'118px',left:'64px',bottom:'26px'});
+  paintStage(S,1,[1,1,.9,.9],[0,0,0,0]);
+  return {S};
+}
+
+/* ---------- CAPA VERTICAL (Reels e Shorts) ---------- */
+function makeCapa(W,H,d){
+  const alt=d.foto==='empe';
+  const fw=alt?W*.78:W*1.08, fh=alt?fw/0.837:fw/1.1723;
+  const fx=alt?(W-fw)/2+W*.04:W/2-fw*.6, fy=alt?H*.12:H*.17;
+  const cfg={foto:alt?{x:fx,y:fy,h:fh,src:EMPE}:{x:fx,y:fy,h:fh},neb:{x:50,y:40},rw:150,seed:13,dust:150,
+    spots:[{x:W*.12,y:250,tx:W*.40,ty:H*.30,spread:.26,pw:380},{x:W*.37,y:220,tx:W*.50,ty:H*.26,spread:.22,pw:340},{x:W*.63,y:220,tx:W*.52,ty:H*.62,spread:.26,pw:520},{x:W*.88,y:250,tx:W*.58,ty:H*.66,spread:.30,pw:560}]};
+  const S=buildStage(W,H,cfg);const L=S.layer;const small=d.small;
+  const fs=small?104:180, y0=alt?H*.63:H*.55;
+  const c={left:0,right:0,textAlign:'center'};
+  const ab=el('div','t kick',L,'AMADEU BRUTUS');Object.assign(ab.style,c,{top:(y0-50)+'px',fontSize:'32px',letterSpacing:'.2em'});
+  const l1=el('div','t d',L,d.l1);Object.assign(l1.style,c,{top:y0+'px',fontSize:fs+'px'});
+  const l2=el('div','t d v',L,d.l2);Object.assign(l2.style,c,{top:(y0+fs*.92)+'px',fontSize:fs+'px'});
+  const yb=y0+fs*1.84+18;
+  const ln=el('div','linha',L);Object.assign(ln.style,{left:(W/2-55)+'px',top:yb+'px',width:'110px'});
+  const tg=el('div','t kick',L,d.tag);Object.assign(tg.style,c,{top:(yb+18)+'px',fontSize:'32px',letterSpacing:'.12em'});
+  const lv=124;const lg=el('div','logo',L);const li=el('img','',lg);li.src=LOGO;Object.assign(lg.style,{width:lv+'px',left:(W/2-lv/2)+'px',top:(yb+78)+'px'});
+  paintStage(S,1,[1,1,.9,.9],[0,0,0,0]);
+  return {S};
+}
+
+/* ---------- montagem ---------- */
+const players={};
+function mount(frame,obj){frame.appendChild(obj.S.s);const fit=()=>{const k=frame.clientWidth/obj.S.W;obj.S.s.style.transform=`scale(${k})`;frame.style.height=(obj.S.H*k)+'px'};fit();new ResizeObserver(fit).observe(frame)}
+document.fonts.ready.then(()=>{
+  players.vin=makeVinheta(1920,1080,false);mount(document.getElementById('f-vin'),players.vin);
+  players.vinv=makeVinheta(1080,1920,true);mount(document.getElementById('f-vinv'),players.vinv);
+  document.querySelectorAll('.thumb').forEach(f=>mount(f,makeThumb(1280,720,f.dataset)));
+  document.querySelectorAll('.capa').forEach(f=>mount(f,makeCapa(1080,1920,f.dataset)));
+  const now=performance.now();Object.values(players).forEach(p=>p.t0=now);
+  document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0});const a=document.getElementById(b.dataset.a);players.vin.t0=performance.now();players.vinv.t0=players.vin.t0;a.play().catch(()=>{})}));
+  document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{players[b.dataset.r].t0=performance.now()}));
+  const tc=document.getElementById('tc-vin');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(n){for(const k in players){const p=players[k];let t=(n-p.t0)/1000;if(t>p.D+1.2){p.t0=n;t=0}
+    p.render(Math.min(t,p.D));if(k==='vin')tc.textContent=Math.min(t,p.D).toFixed(1)+' s de '+p.D+' s'}
+    requestAnimationFrame(loop)}
+  window.__players=players;window.__ready=true;
+  if(reduce&&!window.__RENDER){Object.values(players).forEach(p=>p.render(3.6))}
+  else if(!window.__RENDER)requestAnimationFrame(loop);
+});
+}
+</script>
+</body>
+</html>

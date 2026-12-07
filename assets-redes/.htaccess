@@ -1,0 +1,5 @@
+# Pasta de trabalho (vinheta, thumbs, capas e Canvas): não é página do site.
+Header set X-Robots-Tag "noindex, nofollow"
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
