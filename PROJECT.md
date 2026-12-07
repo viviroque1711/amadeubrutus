@@ -643,3 +643,8 @@ Pendente (respostas da Viviane): 4 vídeos (pré-audição, bastidores, ensaio, 
 - Eventos (MusicEvent): cada show passa a ter `description` e `endDate` (início + 3 h, quando o horário de término não é informado). Ao atualizar a agenda toda segunda-feira, manter esses dois campos em cada show novo.
 - `offers` fica de fora até haver informação real de entrada (gratuita, couvert ou ingresso); o Google trata a ausência como sugestão, não como erro.
 - Vídeos (VideoObject): removidas as marcações dos dois Reels do Instagram, que não têm miniatura pública estável nem horário de publicação; os vídeos continuam na página. Os quatro vídeos do YouTube seguem marcados, com miniatura e data com fuso horário.
+
+## 06/12/2026 — Assets de redes (vinheta, thumbs, capas e Canvas)
+
+- Nova pasta `assets-redes/` (bloqueada no site por `.htaccess`, com noindex): `entregas/` com a vinheta de abertura 16:9 (YouTube) e 9:16 (Reels, Shorts, TikTok), 3 thumbs do YouTube, 3 capas de Reels/Shorts e o Spotify Canvas; `fontes/` com o template em código, os scripts de montagem e renderização, os recortes sem fundo, o logo, o refletor e o trecho do refrão. Instruções em `assets-redes/amadeu-brutus-assets-redes-LEIAME.md`.
+- Vinheta: só a foto da primeira dobra do site (recortada); o nome começa no alto e desce no grito do refrão da autoral (3:25), quando a foto aparece.
