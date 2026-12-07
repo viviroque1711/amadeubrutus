@@ -1,11 +1,10 @@
 {
- "semana": "01/12 a 06/12",
- "semana_extenso": "1 a 6 de dezembro",
+ "semana": "08/12 a 13/12",
+ "semana_extenso": "8 a 13 de dezembro",
  "shows": [
   {
-   "data": "2026-12-01",
+   "data": "2026-12-08",
    "dia": "Terça-feira",
-   "hoje": true,
    "periodo": "",
    "hora": "18:30",
    "local": "Saul Beach Bar",
@@ -14,7 +13,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-02",
+   "data": "2026-12-09",
    "dia": "Quarta-feira",
    "periodo": "",
    "hora": "18:30",
@@ -24,7 +23,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-03",
+   "data": "2026-12-10",
    "dia": "Quinta-feira",
    "periodo": "Almoço",
    "hora": "12:00",
@@ -34,7 +33,7 @@
    "cidade": "São Paulo"
   },
   {
-   "data": "2026-12-03",
+   "data": "2026-12-10",
    "dia": "Quinta-feira",
    "periodo": "Noite",
    "hora": "20:00",
@@ -44,7 +43,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-04",
+   "data": "2026-12-11",
    "dia": "Sexta-feira",
    "privado": true,
    "periodo": "",
@@ -55,7 +54,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-05",
+   "data": "2026-12-12",
    "dia": "Sábado",
    "privado": true,
    "periodo": "",
@@ -66,7 +65,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-06",
+   "data": "2026-12-13",
    "dia": "Domingo",
    "periodo": "Almoço",
    "hora": "13:00",
@@ -76,7 +75,7 @@
    "cidade": "Guarulhos"
   },
   {
-   "data": "2026-12-06",
+   "data": "2026-12-13",
    "dia": "Domingo",
    "periodo": "Noite",
    "hora": "17:00",
