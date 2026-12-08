@@ -68,4 +68,5 @@ a.addEventListener('play',()=>{b.classList.add('on');b.setAttribute('aria-label'
 a.addEventListener('pause',()=>{b.classList.remove('on');b.setAttribute('aria-label','Tocar');li&&li.classList.remove('tocando')});
 a.addEventListener('timeupdate',()=>{const pc=a.duration?a.currentTime/a.duration*100:0;fill.style.width=pc+'%';bar.setAttribute('aria-valuenow',Math.round(pc));tm.textContent=fmt(a.currentTime)});
 bar.addEventListener('click',e=>{if(!a.duration)return;const r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration})})})();
-</script></body></html>
+</script><script src="/public/js/amadeu-brutus-votacao.js" defer></script>
+</body></html>

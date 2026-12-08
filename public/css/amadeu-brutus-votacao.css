@@ -1,0 +1,93 @@
+/* Amadeu Brutus — votação do The Voice Brasil (camada sobre os vídeos, blocos e selo).
+   Preto predominante, prata e branco metálico para contraste, vermelho de destaque. */
+:root{--ab-voto-vermelho:var(--ab-vermelho,#ff263d);--ab-voto-prata:var(--ab-prata,#d9dde4);--ab-voto-display:var(--ab-display,'Anton',Impact,'Arial Narrow',sans-serif);--ab-voto-corpo:var(--ab-corpo,'Inter',system-ui,sans-serif)}
+
+/* ---------- moldura dos vídeos ---------- */
+.ab-voto-palco{position:relative;container-type:inline-size;--ab-voto-qr:clamp(112px,23cqw,168px)}
+.ab-voto-ig{max-width:440px;margin-inline:auto}
+.ab-voto{position:absolute;z-index:6;right:var(--ab-voto-margem,12px);bottom:var(--ab-voto-base,54px);display:flex;flex-direction:column;align-items:stretch;gap:6px;width:var(--ab-voto-qr);pointer-events:none}
+.ab-voto-esquerda .ab-voto{right:auto;left:var(--ab-voto-margem,12px)}
+.ab-voto-esquerda .ab-voto-tela{right:auto;left:calc(100% + 6px)}
+.ab-voto>*{pointer-events:auto}
+/* antes do play: sem barra do YouTube, a camada desce; nas capas com botão de play no canto, sobe para o topo */
+.ab-voto-palco:not(:has(iframe)) .ab-voto{bottom:var(--ab-voto-margem,12px)}
+.ab-voto-yt:not(:has(iframe)) .ab-voto{bottom:auto;top:var(--ab-voto-margem,12px)}
+.ab-voto-clipe .ab-voto{bottom:var(--ab-voto-margem,12px)}
+.ab-voto-cartao{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 7px 8px;background:linear-gradient(180deg,rgba(14,14,17,.92),rgba(4,4,5,.94));border:1px solid rgba(217,221,228,.38);border-top:2px solid var(--ab-voto-vermelho);box-shadow:0 14px 34px -10px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);color:#fff;text-decoration:none;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s ease,box-shadow .25s ease}
+.ab-voto-cartao:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(255,38,61,.45)}
+.ab-voto-cartao:focus-visible,.ab-voto-botao:focus-visible,.ab-voto-tela:focus-visible,.ab-voto-selo a:focus-visible,.ab-voto-selo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ab-voto-programa{font:800 clamp(7px,calc(var(--ab-voto-qr)*.058),10px)/1 var(--ab-voto-corpo);letter-spacing:.22em;color:var(--ab-voto-prata);background:linear-gradient(90deg,#9ea3ad,#f4f6f9 45%,#aeb3bc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ab-voto-qr{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:auto;border-radius:6px}
+.ab-voto-chamada{font:400 clamp(11px,calc(var(--ab-voto-qr)*.1),17px)/1.05 var(--ab-voto-display);letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.ab-voto-apoio{display:none;font:600 11px/1.3 var(--ab-voto-corpo);color:#e6e7ea}
+.ab-voto-botao{display:none;align-items:center;justify-content:center;gap:6px;padding:10px 14px;background:var(--ab-voto-vermelho);color:#fff;font:800 11px/1 var(--ab-voto-corpo);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(0,0,0,.8)}
+.ab-voto-botao:hover{background:#fff;color:#000}
+.ab-voto-tela{position:absolute;right:calc(100% + 6px);bottom:0;display:inline-flex;white-space:nowrap;align-items:center;gap:5px;padding:6px 9px;border:1px solid rgba(217,221,228,.45);background:rgba(0,0,0,.62);color:#fff;font:800 9px/1 var(--ab-voto-corpo);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px)}
+.ab-voto-tela:hover{background:var(--ab-voto-vermelho);border-color:var(--ab-voto-vermelho)}
+@container (min-width:640px){.ab-voto-apoio{display:block}}
+
+/* tela cheia: vídeo e camada ampliados juntos */
+.ab-voto-palco:fullscreen,.ab-voto-palco.ab-voto-cheia{display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;max-width:none;margin:0;padding:0;background:#000;aspect-ratio:auto;--ab-voto-qr:clamp(150px,13vw,230px);--ab-voto-base:72px;--ab-voto-margem:24px}
+.ab-voto-palco:-webkit-full-screen{display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;background:#000}
+.ab-voto-cheia>.ab-embed,.ab-voto-cheia>.ab-embed-ativo,.ab-voto-cheia>.ab-yt-play{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important}
+.ab-voto-cheia>.ab-embed-ativo.ab-embed-ig{width:min(100%,62vh)!important}
+.ab-voto-cheia.ab-voto-clipe{aspect-ratio:auto!important;min-height:0!important}
+.ab-voto-cheia.ab-voto-clipe video{object-fit:contain;transform:none!important}
+.ab-voto-cheia .ab-voto-apoio{display:block;font-size:13px}
+
+/* ---------- blocos de votação no meio da página ---------- */
+.ab-voto-bloco{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,40px);align-items:center;max-width:860px;margin:0 0 clamp(36px,6vh,60px);padding:clamp(18px,2.4vw,28px);background:linear-gradient(160deg,#111114,#050506);border:1px solid rgba(217,221,228,.18);border-left:3px solid var(--ab-voto-vermelho);box-shadow:0 30px 80px -40px rgba(255,38,61,.55)}
+.ab-voto-bloco-qr{display:block;width:clamp(150px,17vw,200px);text-decoration:none}
+.ab-voto-bloco-qr img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px}
+.ab-voto-bloco .ab-voto-programa{margin:0 0 10px;font-size:11px}
+.ab-voto-bloco-titulo{margin:0 0 12px;font:400 clamp(1.8rem,3.4vw,3rem)/.98 var(--ab-voto-display);text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.ab-voto-bloco-titulo em{font-style:normal;color:var(--ab-voto-vermelho)}
+.ab-voto-bloco-apoio{margin:0 0 8px;color:#e9e9ee;font-size:clamp(15px,1.2vw,17px);line-height:1.55}
+.ab-voto-bloco-dica{margin:0;color:var(--ab-voto-prata);font:700 12px/1.4 var(--ab-voto-corpo);letter-spacing:.12em;text-transform:uppercase}
+.ab-voto-botao-bloco{margin-top:16px;padding:15px 20px;font-size:12px;width:max-content}
+.ab-voto-nota{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(217,221,228,.14)}
+.ab-voto-nota .ab-voto-bloco-qr{width:118px;flex:none}
+.ab-voto-nota-txt{margin:0;color:#c9cad0;font-size:14px;line-height:1.5}
+.ab-voto-nota-txt strong{color:#fff}
+
+/* ---------- selo flutuante ---------- */
+.ab-voto-selo{position:fixed;z-index:58;right:18px;bottom:18px;display:flex;flex-direction:column;align-items:flex-end;opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease,visibility .35s;visibility:hidden}
+.ab-voto-selo.entrou{opacity:1;transform:none;visibility:visible}
+.ab-voto-selo.oculto{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}
+.ab-voto-selo-cartao{display:grid;grid-template-columns:112px 150px;gap:12px;align-items:center;padding:10px 12px 10px 10px;background:linear-gradient(160deg,rgba(17,17,20,.96),rgba(4,4,5,.97));border:1px solid rgba(217,221,228,.3);border-top:2px solid var(--ab-voto-vermelho);color:#fff;text-decoration:none;box-shadow:0 24px 60px -20px rgba(0,0,0,.9)}
+.ab-voto-selo-cartao .ab-voto-qr{width:112px}
+.ab-voto-selo-txt{display:flex;flex-direction:column;gap:6px}
+.ab-voto-selo-txt small{font:800 9px/1 var(--ab-voto-corpo);letter-spacing:.22em;color:var(--ab-voto-prata)}
+.ab-voto-selo-txt strong{font:400 19px/1 var(--ab-voto-display);text-transform:uppercase;letter-spacing:.02em}
+.ab-voto-selo-txt span{font:600 12px/1.35 var(--ab-voto-corpo);color:#d6d7dc}
+.ab-voto-selo-fechar{position:absolute;top:-11px;right:-9px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(217,221,228,.5);background:#000;color:#fff;font:700 16px/1 var(--ab-voto-corpo);cursor:pointer}
+.ab-voto-selo-fechar:hover{background:var(--ab-voto-vermelho)}
+.ab-voto-selo-pilula{display:none;align-items:center;gap:8px;padding:13px 16px;background:var(--ab-voto-vermelho);color:#fff;font:800 11px/1 var(--ab-voto-corpo);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.85)}
+.ab-voto-ponto{width:7px;height:7px;border-radius:50%;background:#fff;animation:ab-voto-pulso 1.6s ease-in-out infinite}
+@keyframes ab-voto-pulso{50%{opacity:.25}}
+.ab-voto-selo.recolhido .ab-voto-selo-cartao,.ab-voto-selo.recolhido .ab-voto-selo-fechar{display:none}
+.ab-voto-selo.recolhido .ab-voto-selo-pilula{display:inline-flex}
+
+/* ---------- celular: botão no lugar do QR ---------- */
+@media (max-width:760px){
+ .ab-voto{width:auto;bottom:var(--ab-voto-base,54px)}
+ .ab-voto-palco:not(:has(iframe)) .ab-voto,.ab-voto-clipe .ab-voto{bottom:var(--ab-voto-margem,12px)}
+ .ab-voto-yt:not(:has(iframe)) .ab-voto{bottom:auto;top:var(--ab-voto-margem,12px)}
+ .ab-voto-cartao{display:none}
+ .ab-voto-botao{display:inline-flex;padding:9px 12px;font-size:10px}
+ .ab-voto-clipe .ab-voto-botao{padding:8px 9px;font-size:9px;letter-spacing:.1em}
+ .ab-voto-tv:not(:has(iframe)) .ab-voto{bottom:auto;top:var(--ab-voto-margem,12px)}
+ .ab-voto-clipe .ab-voto{bottom:auto;top:54px;right:14px}
+ .ab-voto-tela{display:none}
+ .ab-voto-bloco{grid-template-columns:1fr;border-left:0;border-top:3px solid var(--ab-voto-vermelho)}
+ .ab-voto-bloco>.ab-voto-bloco-qr,.ab-voto-bloco-dica{display:none}
+ .ab-voto-botao-bloco{width:100%}
+ .ab-voto-nota{display:none}
+ .ab-voto-selo{right:12px;bottom:12px}
+ .ab-voto-selo.acima-do-fixo{bottom:74px}
+ .ab-voto-selo-cartao,.ab-voto-selo-fechar{display:none!important}
+ .ab-voto-selo-pilula{display:inline-flex!important}
+}
+@media (prefers-reduced-motion:reduce){.ab-voto-ponto{animation:none}.ab-voto-selo,.ab-voto-cartao{transition:none}}
+@media print{.ab-voto,.ab-voto-selo{display:none!important}}
+.ab-voto-clipe .ab-voto-tela{right:0;bottom:calc(100% + 6px)}
