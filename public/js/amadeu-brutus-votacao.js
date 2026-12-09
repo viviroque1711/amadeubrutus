@@ -28,7 +28,18 @@ const VOTO={
   {sel:'.ab-yt-play',modo:'embrulhar',tipo:'yt'},
   {sel:'.ab-clipe',modo:'dentro',tipo:'clipe'}
  ],
- flutuante:true
+ flutuante:true,
+ /* primeira dobra durante a votação: as 3 apresentações em sequência, com o QR sempre exposto */
+ palco:{
+  dobra:'#inicio',atraso:500,
+  titulo:'A hora de votar é <em>agora</em>',
+  sub:'Coloque Amadeu Brutus na final do The Voice Brasil.',
+  videos:[
+   {id:'UJ-K_vaYQ4s',musica:'Ordinary',fase:'Audições às Cegas',formato:'h'},
+   {id:'PzbhZEQUvJw',musica:'Chão de Giz',fase:'Batalhas · com Damatta',formato:'v'},
+   {id:'nYu585TXzeI',musica:'Human',fase:'Rodada de Fogo',formato:'v'}
+  ]
+ }
 };
 if(Date.now()>Date.parse(VOTO.fim))return;
 const T=VOTO.textos;
@@ -99,6 +110,56 @@ document.querySelectorAll('[data-ab-voto]').forEach(b=>{
  b.append(qr,txt);
 });
 
+/* palco de votação na primeira dobra: depois da entrada atual, os vídeos do The Voice passam em sequência,
+   sem tela cheia, com o QR sempre exposto. Endereço para telão: amadeubrutus.com.br/?telao */
+(()=>{
+ const P=VOTO.palco,hero=P&&document.querySelector(P.dobra);if(!hero)return;
+ const telao=/[?&]telao(=|&|$)/.test(location.search);
+ if(telao)document.documentElement.classList.add('ab-telao');
+ const st=el('div','ab-palco-voto');st.setAttribute('role','region');st.setAttribute('aria-label','Votação do The Voice Brasil: assista e vote');
+ const pontos=P.videos.map((v,i)=>'<i data-i="'+i+'"></i>').join('');
+ st.innerHTML='<div class="ab-pv-tela"><div class="ab-pv-video" data-formato="'+P.videos[0].formato+'"><div class="ab-pv-player"></div>'+
+  '<div class="ab-pv-ctl"><button type="button" class="ab-pv-som" aria-pressed="false"><span aria-hidden="true">🔇</span> <span class="ab-pv-som-txt">Ativar som</span></button></div></div>'+
+  '<p class="ab-pv-legenda"><span class="ab-pv-fase"></span> <strong class="ab-pv-musica"></strong><span class="ab-pv-pontos" aria-hidden="true">'+pontos+'</span></p></div>'+
+  '<div class="ab-pv-painel"><p class="ab-pv-kicker">'+T.programa+' · '+T.final+'</p>'+
+  '<h2 class="ab-pv-titulo">'+P.titulo+'</h2><p class="ab-pv-sub">'+P.sub+'</p>'+
+  '<div class="ab-pv-qr-slot"></div><div class="ab-pv-botao-slot"></div>'+
+  '<ol class="ab-pv-passos"><li><b>1</b><span><span class="so-tela">Aponte a câmera do celular para o QR Code</span><span class="so-cel">Toque em <strong>Votar agora</strong></span></span></li><li><b>2</b><span>Role até o <strong>Time Paulo</strong>, o último da lista</span></li><li><b>3</b><span>Toque em <strong>Amadeu Brutus</strong>, o primeiro nome</span></li></ol>'+
+  '<p class="ab-pv-mais"><strong>Vote quantas vezes quiser</strong> · '+VOTO.url.replace(/^https?:\/\//,'').replace(/\/$/,'')+'</p>'+
+  '<p class="ab-pv-links"><a href="#contato" data-assunto="Shows e contratações">Contratar show</a><a href="#proximos-shows">Agenda da semana <span aria-hidden="true">↓</span></a></p></div>';
+ const qr=link('ab-pv-qr');qr.appendChild(qrImg());qr.querySelector('img').loading='eager';st.querySelector('.ab-pv-qr-slot').replaceWith(qr);
+ st.querySelector('.ab-pv-botao-slot').replaceWith(link('ab-pv-botao','<span class="ab-voto-ponto" aria-hidden="true"></span>Votar agora <span aria-hidden="true">↗</span>'));
+ hero.appendChild(st);
+ const caixa=st.querySelector('.ab-pv-video'),somB=st.querySelector('.ab-pv-som');
+ let i=0,player=null,ligado=false,visivel=true;
+ const mostrar=n=>{const v=P.videos[n];caixa.dataset.formato=v.formato;st.dataset.formato=v.formato;
+  st.querySelector('.ab-pv-fase').textContent=v.fase;st.querySelector('.ab-pv-musica').textContent='“'+v.musica+'”';
+  st.querySelectorAll('.ab-pv-pontos i').forEach((p,k)=>p.classList.toggle('on',k===n));};
+ const proxima=()=>{i=(i+1)%P.videos.length;mostrar(i);if(player&&player.loadVideoById)player.loadVideoById(P.videos[i].id)};
+ mostrar(0);
+ const criar=()=>{player=new YT.Player(st.querySelector('.ab-pv-player'),{host:'https://www.youtube-nocookie.com',videoId:P.videos[0].id,
+  playerVars:{autoplay:1,mute:1,controls:0,fs:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,modestbranding:1},
+  events:{onReady:e=>{e.target.mute();if(visivel)e.target.playVideo()},onStateChange:e=>{if(e.data===0)proxima()},onError:()=>setTimeout(proxima,800)}})};
+ const carregarApi=()=>{if(window.YT&&YT.Player)return criar();const antes=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{antes&&antes();criar()};
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.async=true;document.head.appendChild(s)};
+ somB.addEventListener('click',()=>{if(!player||!player.isMuted)return;const mudo=player.isMuted();
+  if(mudo){player.unMute();player.setVolume(100);player.playVideo();const m=document.getElementById('siteMusic');m&&m.pause()}else player.mute();
+  somB.setAttribute('aria-pressed',String(mudo));somB.querySelector('span').textContent=mudo?'🔊':'🔇';somB.querySelector('.ab-pv-som-txt').textContent=mudo?'Som ligado':'Ativar som'});
+ /* entra depois da animação de abertura atual */
+ const ligar=()=>{if(ligado)return;ligado=true;hero.classList.add('ab-pv-on');carregarApi()};
+ const pronto=()=>!hero.classList.contains('actions-pending');
+ if(pronto())setTimeout(ligar,P.atraso);
+ else{new MutationObserver((m,o)=>{if(pronto()){o.disconnect();setTimeout(ligar,P.atraso)}}).observe(hero,{attributes:true,attributeFilter:['class']});setTimeout(ligar,9000)}
+ /* fora da tela, o vídeo pausa; ao voltar, continua */
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{visivel=es[0].isIntersecting;if(!player||!player.playVideo)return;visivel?player.playVideo():player.pauseVideo()},{threshold:.25}).observe(st);
+ /* telão: sem cabeçalho, tela sempre acesa, cursor some parado */
+ if(telao){let trava=null;const pedir=()=>{try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(t=>trava=t).catch(()=>{})}catch(e){}};
+  pedir();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pedir()});
+  let t;const mexeu=()=>{document.documentElement.classList.remove('ab-telao-parado');clearTimeout(t);t=setTimeout(()=>document.documentElement.classList.add('ab-telao-parado'),3000)};
+  addEventListener('mousemove',mexeu);mexeu();}
+})();
+
 /* selo flutuante: some quando um vídeo ou bloco de votação está na tela */
 if(VOTO.flutuante){
  const s=el('aside','ab-voto-selo');s.setAttribute('aria-label','Votação do The Voice Brasil');
@@ -116,7 +177,7 @@ if(VOTO.flutuante){
  const vistos=new Set();
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vistos.add(e.target):vistos.delete(e.target));s.classList.toggle('oculto',vistos.size>0)},{threshold:.35});
-  document.querySelectorAll('.ab-voto-palco,.ab-voto-bloco,.ab-voto-nota').forEach(x=>io.observe(x));
+  document.querySelectorAll('.ab-voto-palco,.ab-voto-bloco,.ab-voto-nota,.ab-palco-voto').forEach(x=>io.observe(x));
  }
  /* aparece depois da primeira tela, para não cobrir os botões do topo */
  const rolou=()=>s.classList.toggle('entrou',scrollY>innerHeight*.6||document.documentElement.scrollHeight<=innerHeight*1.4);
