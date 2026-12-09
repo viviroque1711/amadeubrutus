@@ -1228,10 +1228,12 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 @media(max-width:760px){.site-footer{padding-bottom:110px!important}}
 
 /* The Voice: capas originais do YouTube, sem textos por cima */
-.ab-cartao:has(img[data-yt-capa]) .ab-cartao-fase,.ab-cartao:has(img[data-yt-capa]) .ab-cartao-musica,.ab-cartao:has(img[data-yt-capa]) .ab-cartao-cone{display:none}
-.ab-cartao:has(img[data-yt-capa])::before,.ab-cartao:has(img[data-yt-capa])::after{background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.55))!important}
-.ab-cartao img[data-yt-capa]{filter:none!important;object-position:center center}
-.ab-cartao:has(img[data-yt-capa]) .ab-cartao-acao{position:absolute;left:14px;top:14px;margin:0;padding:9px 12px;background:rgba(0,0,0,.7);font-size:11px}
+.ab-cartao:has(img:is([data-yt-capa],[data-capa-pronta])) .ab-cartao-fase,.ab-cartao:has(img:is([data-yt-capa],[data-capa-pronta])) .ab-cartao-musica,.ab-cartao:has(img:is([data-yt-capa],[data-capa-pronta])) .ab-cartao-cone{display:none}
+.ab-cartao:has(img:is([data-yt-capa],[data-capa-pronta]))::before,.ab-cartao:has(img:is([data-yt-capa],[data-capa-pronta]))::after{background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.55))!important}
+.ab-cartao img:is([data-yt-capa],[data-capa-pronta]){filter:none!important;object-position:center center}
+.ab-cartao:has(img:is([data-yt-capa],[data-capa-pronta])) .ab-cartao-acao{position:absolute;left:14px;top:14px;margin:0;padding:9px 12px;background:rgba(0,0,0,.7);font-size:11px}
+.ab-cartao:has(img[data-capa-pronta]) .ab-cartao-acao{font-size:0!important;gap:0!important;padding:0!important;background:none!important;left:10px!important;top:10px!important}
+.ab-cartao:has(img[data-capa-pronta]) .ab-cartao-acao i{font-size:14px}
 </style>
 </head>
 <body>
@@ -1379,7 +1381,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
       </li>
       <li class="ab-ato" data-luz="dourado">
         <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">04</span><p class="ab-ato-fase">Semifinal · <time>22/11/2026</time></p><h3><em>Semifinal</em></h3><p>Na decisão da Rodada de Fogo, Paulo Ricardo escolheu: Amadeu Brutus vai para a Semifinal pelo Time Paulo Ricardo.</p></div>
-        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-ig="DgD3ReupNrp" aria-label="Assistir A decisão no Instagram"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-semifinal-decisao.webp" width="853" height="480" style="object-position:center 20%" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Semifinal · 22/11</span><span class="ab-cartao-musica">A decisão</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no Instagram</span></button><figcaption>Vídeo oficial: <a href="https://www.instagram.com/reel/DgD3ReupNrp/" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
+        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-ig="DgD3ReupNrp" aria-label="Assistir A decisão no Instagram"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-thumb-semifinal-o-brutus-conseguiu.webp" data-capa-pronta width="1280" height="720" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Semifinal · 22/11</span><span class="ab-cartao-musica">A decisão</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no Instagram</span></button><figcaption>Vídeo oficial: <a href="https://www.instagram.com/reel/DgD3ReupNrp/" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
       </li>
     </ol>
   </div>
