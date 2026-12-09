@@ -1226,6 +1226,12 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .ab-kicker{margin-bottom:26px}
 .ab-agenda-nota{margin:28px 0 0;color:var(--ab-cinza);font-size:14px}
 @media(max-width:760px){.site-footer{padding-bottom:110px!important}}
+
+/* The Voice: capas originais do YouTube, sem textos por cima */
+.ab-cartao:has(img[data-yt-capa]) .ab-cartao-fase,.ab-cartao:has(img[data-yt-capa]) .ab-cartao-musica,.ab-cartao:has(img[data-yt-capa]) .ab-cartao-cone{display:none}
+.ab-cartao:has(img[data-yt-capa])::before,.ab-cartao:has(img[data-yt-capa])::after{background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.55))!important}
+.ab-cartao img[data-yt-capa]{filter:none!important;object-position:center center}
+.ab-cartao:has(img[data-yt-capa]) .ab-cartao-acao{position:absolute;left:14px;top:14px;margin:0;padding:9px 12px;background:rgba(0,0,0,.7);font-size:11px}
 </style>
 </head>
 <body>
@@ -1361,15 +1367,15 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
     <ol class="ab-roteiro">
       <li class="ab-ato" data-luz="azul">
         <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">01</span><p class="ab-ato-fase">Audições às Cegas · <time>11/10/2026</time></p><h3>Duas cadeiras <em>viradas</em></h3><p>Amadeu Brutus cantou “Ordinary” e fez Diogo Nogueira e Lauana Prado virarem as cadeiras. Entre os dois, escolheu seguir no Time Lauana Prado.</p></div>
-        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="UJ-K_vaYQ4s" aria-label="Assistir Ordinary no YouTube"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-ordinary-palco.webp" width="590" height="369" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Audições às Cegas · 11/10</span><span class="ab-cartao-musica">“Ordinary”</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/watch?v=UJ-K_vaYQ4s" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
+        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="UJ-K_vaYQ4s" aria-label="Assistir Ordinary no YouTube"><img class="ab-cartao-foto" src="https://i.ytimg.com/vi/UJ-K_vaYQ4s/maxresdefault.jpg" data-yt-capa="UJ-K_vaYQ4s" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Audições às Cegas · 11/10</span><span class="ab-cartao-musica">“Ordinary”</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/watch?v=UJ-K_vaYQ4s" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
       </li>
       <li class="ab-ato" data-luz="ambar">
         <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">02</span><p class="ab-ato-fase">As Batalhas · <time>15/11/2026</time></p><h3>“Chão de <em>Giz</em>”</h3><p>Ao lado de Damatta, Amadeu Brutus cantou o clássico de Zé Ramalho. Lauana Prado ficou com Damatta, e Amadeu foi salvo por Paulo Ricardo, passando para o Time Paulo Ricardo.</p></div>
-        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-ig="Dfxv8JlOgUN" aria-label="Assistir Chão de Giz no Instagram"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-chao-de-giz-show.webp" width="820" height="512" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">As Batalhas · 15/11</span><span class="ab-cartao-musica">“Chão de Giz”</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no Instagram</span></button><figcaption>Vídeo oficial: <a href="https://www.instagram.com/reel/Dfxv8JlOgUN/" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
+        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="PzbhZEQUvJw" aria-label="Assistir Chão de Giz no YouTube"><img class="ab-cartao-foto" src="https://i.ytimg.com/vi/PzbhZEQUvJw/hqdefault.jpg" data-yt-capa="PzbhZEQUvJw" width="480" height="360" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">As Batalhas · 15/11</span><span class="ab-cartao-musica">“Chão de Giz”</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/shorts/PzbhZEQUvJw" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
       </li>
       <li class="ab-ato" data-luz="vermelho">
         <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">03</span><p class="ab-ato-fase">Rodada de Fogo · <time>22/11/2026</time></p><h3>“<em>Human</em>”</h3><p>Já no Time Paulo Ricardo, Amadeu Brutus levou à Rodada de Fogo “Human”, sucesso de Rag’n’Bone Man.</p></div>
-        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="nYu585TXzeI" aria-label="Assistir Human no YouTube"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-human-palco.webp" width="590" height="369" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Rodada de Fogo · 22/11</span><span class="ab-cartao-musica">“Human”</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/watch?v=nYu585TXzeI" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
+        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="nYu585TXzeI" aria-label="Assistir Human no YouTube"><img class="ab-cartao-foto" src="https://i.ytimg.com/vi/nYu585TXzeI/hqdefault.jpg" data-yt-capa="nYu585TXzeI" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Rodada de Fogo · 22/11</span><span class="ab-cartao-musica">“Human”</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/watch?v=nYu585TXzeI" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
       </li>
       <li class="ab-ato" data-luz="dourado">
         <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">04</span><p class="ab-ato-fase">Semifinal · <time>22/11/2026</time></p><h3><em>Semifinal</em></h3><p>Na decisão da Rodada de Fogo, Paulo Ricardo escolheu: Amadeu Brutus vai para a Semifinal pelo Time Paulo Ricardo.</p></div>
@@ -1886,6 +1892,8 @@ document.querySelectorAll('[data-assunto]').forEach(b=>b.addEventListener('click
  requestAnimationFrame(quadro);
 })();
 </script>
-<script src="/public/js/amadeu-brutus-votacao-palco.js" defer></script>
+<script src="/public/js/amadeu-brutus-votacao-selo-fixo.js" defer></script>
+<script>/* capa do YouTube: se a versão grande não existir, usa a padrão */document.querySelectorAll('img[data-yt-capa]').forEach(i=>{const t=()=>{if(i.naturalWidth&&i.naturalWidth<=120&&!i.dataset.f){i.dataset.f=1;i.src='https://i.ytimg.com/vi/'+i.dataset.ytCapa+'/hqdefault.jpg'}};i.addEventListener('error',()=>{if(!i.dataset.f){i.dataset.f=1;i.src='https://i.ytimg.com/vi/'+i.dataset.ytCapa+'/hqdefault.jpg'}});i.complete?t():i.addEventListener('load',t)})</script>
+<script src="/public/js/amadeu-brutus-espelhamento-tv.js" defer></script>
 </body>
 </html>
