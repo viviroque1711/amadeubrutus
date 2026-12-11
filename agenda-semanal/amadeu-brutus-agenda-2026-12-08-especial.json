@@ -1,0 +1,80 @@
+{
+ "semana": "08/12 a 13/12",
+ "semana_extenso": "8 a 13 de dezembro",
+ "shows": [
+  {
+   "data": "2026-12-08",
+   "dia": "Terça-feira",
+   "privado": true,
+   "periodo": "",
+   "hora": "",
+   "local": "Show particular",
+   "endereco": "",
+   "bairro": "",
+   "cidade": ""
+  },
+  {
+   "data": "2026-12-09",
+   "dia": "Quarta-feira",
+   "privado": true,
+   "periodo": "",
+   "hora": "",
+   "local": "Show particular",
+   "endereco": "",
+   "bairro": "",
+   "cidade": ""
+  },
+  {
+   "data": "2026-12-10",
+   "dia": "Quinta-feira",
+   "privado": true,
+   "periodo": "",
+   "hora": "",
+   "local": "Show particular",
+   "endereco": "",
+   "bairro": "",
+   "cidade": ""
+  },
+  {
+   "data": "2026-12-11",
+   "dia": "Sexta-feira",
+   "privado": true,
+   "periodo": "",
+   "hora": "",
+   "local": "Show particular",
+   "endereco": "",
+   "bairro": "",
+   "cidade": ""
+  },
+  {
+   "data": "2026-12-12",
+   "dia": "Sábado",
+   "privado": true,
+   "periodo": "",
+   "hora": "",
+   "local": "Show particular",
+   "endereco": "",
+   "bairro": "",
+   "cidade": ""
+  },
+  {
+   "data": "2026-12-13",
+   "dia": "Domingo",
+   "privado": true,
+   "periodo": "",
+   "hora": "",
+   "local": "Semifinal do The Voice Brasil",
+   "nome_arte": "Semifinal The Voice Brasil",
+   "endereco_arte": "No SBT e no Disney+ · Vote: thevoicebrasil.sbt.com.br/vote",
+   "detalhe": "No SBT e no Disney+. Vote no Amadeu em thevoicebrasil.sbt.com.br/vote",
+   "endereco": "",
+   "bairro": "",
+   "cidade": ""
+  }
+ ],
+ "apoio": [
+  "Strinberg Brasil",
+  "Sonotec Brasil",
+  "Norton Vanalli"
+ ]
+}

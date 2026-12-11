@@ -150,7 +150,7 @@ const DUR=T_FIM+R.fim;
 window.DURACAO=DUR;
 if(F==='reels'){
   $('intro').hidden=false;$('cena').hidden=false;$('faixa').hidden=false;
-  const nShows=AG.shows.filter(s=>!s.privado).length;$('i-4').textContent=`${nShows} shows · ${dias.length} dias de palco`;
+  const nShows=AG.shows.filter(s=>!s.privado).length;$('i-4').textContent=(nShows?`${nShows} show${nShows>1?'s':''} · `:'')+`${dias.length} dias de palco`;
   const fx=$('faixa');const x0=70,x1=1010,yF=1520,step=(x1-x0)/dias.length;
   fx.innerHTML=`<div class="trilho" style="left:${x0}px;top:${yF}px;width:${x1-x0}px"></div><div class="prog" id="prog" style="left:${x0}px;top:${yF-1}px;width:0"></div>`+
    dias.map((g,i)=>`<div class="it" id="it${i}" style="left:${x0+step*i+step/2-60}px;top:${yF+22}px"><small>${up(g.nome.slice(0,3))}</small><span>${g.data.slice(8,10)}</span></div>`).join('');

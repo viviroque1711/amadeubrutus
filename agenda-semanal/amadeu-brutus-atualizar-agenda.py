@@ -42,7 +42,9 @@ def cidades():
 
 ano = shows[-1]["data"][:4]
 periodo = ag["semana_extenso"]
-desc = f"Agenda de shows de Amadeu Brutus de {periodo} de {ano} em {cidades()}. Peça um orçamento para shows e eventos."
+desc = (f"Agenda de shows de Amadeu Brutus de {periodo} de {ano} em {cidades()}. Peça um orçamento para shows e eventos."
+        if any(s.get("cidade") for s in publicos) else
+        f"Agenda de shows de Amadeu Brutus de {periodo} de {ano}. Peça um orçamento para shows e eventos.")
 
 # ---------- index.html ----------
 p = repo / "index.html"
