@@ -69,7 +69,10 @@
    "detalhe": "No SBT e no Disney+. Vote no Amadeu em thevoicebrasil.sbt.com.br/vote",
    "endereco": "",
    "bairro": "",
-   "cidade": ""
+   "cidade": "",
+   "hora_texto": "18h",
+   "link": "https://thevoicebrasil.sbt.com.br/vote/",
+   "link_texto": "thevoicebrasil.sbt.com.br/vote"
   }
  ],
  "apoio": [

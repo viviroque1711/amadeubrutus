@@ -32,6 +32,15 @@ def esc(t):
     return html.escape(t, quote=False)
 
 
+def sub_html(s, texto):
+    """Texto de apoio do item; se houver "link" e "link_texto", vira link clicável."""
+    h = esc(texto)
+    if s.get("link") and s.get("link_texto") and s["link_texto"] in texto:
+        a = f'<a href="{html.escape(s["link"])}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">{esc(s["link_texto"])}</a>'
+        h = h.replace(esc(s["link_texto"]), a, 1)
+    return h
+
+
 def cidades():
     c = []
     for s in publicos:
@@ -56,7 +65,7 @@ for s in shows:
     dt = f'{s["data"]}T{s["hora"]}-03:00' if s.get("hora") else s["data"]
     itens.append(
         f'      <li class="{cls}" data-dia="{s["data"]}"><div class="ab-data"><strong>{ddmm(s)}</strong><span>{curto(s)}</span></div>'
-        f'<div class="ab-local"><h3>{esc(s["local"])}</h3><p>{esc(lugar(s) if not s.get("privado") else s.get("detalhe", ""))}</p></div>'
+        f'<div class="ab-local"><h3>{esc(s["local"])}</h3><p>{sub_html(s, lugar(s) if not s.get("privado") else s.get("detalhe", ""))}</p></div>'
         f'<time class="ab-hora" datetime="{dt}">{hora}</time></li>'
     )
 novo = '<ol class="ab-shows">\n' + "\n".join(itens) + "\n    </ol>"
@@ -97,7 +106,7 @@ li = []
 for s in shows:
     hora = s.get("hora_texto") or s.get("hora") or ""
     sub = s.get("detalhe", "") if s.get("privado") else lugar(s)
-    li.append(f'<li class="show" data-dia="{s["data"]}"><b>{ddmm(s)}</b><span>{curto(s) + (" · " + hora if hora else "")}</span><h2>{esc(s["local"])}</h2><p>{esc(sub)}</p></li>')
+    li.append(f'<li class="show" data-dia="{s["data"]}"><b>{ddmm(s)}</b><span>{curto(s) + (" · " + hora if hora else "")}</span><h2>{esc(s["local"])}</h2><p>{sub_html(s, sub)}</p></li>')
 t, n3 = re.subn(r'<ol class="agenda">.*?</ol>', lambda m: '<ol class="agenda">' + "".join(li) + "</ol>", t, count=1, flags=re.S)
 t, n4 = re.subn(r'Agenda de shows de Amadeu Brutus de [^"]*?\. Peça um orçamento para shows e eventos\.', lambda m: desc, t)
 t, n5 = re.subn(r'(<p class="lead">Agenda da semana de )[^<]*?( de \d{4}\. Agenda sujeita a alterações\.</p>)',
