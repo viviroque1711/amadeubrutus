@@ -13,14 +13,14 @@ const VOTO={
  posicao:{lado:'direita',acimaDosControles:'54px',margem:'12px'},
  textos:{
   programa:'THE VOICE BRASIL',
-  chamada:'VOTE NO AMADEU BRUTUS',
-  apoio:'Aponte a câmera e participe da votação.',
-  botao:'VOTAR NO AMADEU',
-  final:'Final em 20 de dezembro',
-  bloco:'Na página de votação, role até o Time Paulo e toque em Amadeu Brutus, o primeiro nome. Dá para votar várias vezes.',
+  chamada:'TORCIDA PELO AMADEU BRUTUS',
+  apoio:'Aponte a câmera para acompanhar pelo site oficial. Assim que a votação abrir, a gente chama.',
+  botao:'ACOMPANHAR A FINAL',
+  final:'Grande Final em 20 de dezembro, às 18h',
+  bloco:'Amadeu Brutus é finalista pelo Time Paulo Ricardo. Preparem a torcida: as regras da votação da final ainda serão divulgadas pelo SBT e, assim que a votação oficial abrir, a gente chama aqui.',
   telaCheia:'Tela cheia',sairTela:'Sair',
-  rotuloLink:'Votar em Amadeu Brutus no The Voice Brasil (abre a página oficial de votação)',
-  altQr:'QR Code para votar em Amadeu Brutus no The Voice Brasil'
+  rotuloLink:'Acompanhar Amadeu Brutus no site oficial do The Voice Brasil',
+  altQr:'QR Code para o site oficial do The Voice Brasil'
  },
  /* contêineres de vídeo: "embrulhar" coloca o player dentro de uma moldura nossa; "dentro" usa o próprio elemento */
  videos:[
@@ -32,8 +32,8 @@ const VOTO={
  /* primeira dobra durante a votação: as 3 apresentações em sequência, com o QR sempre exposto */
  palco:{
   dobra:'#inicio',atraso:500,
-  titulo:'A hora de votar é <em>agora</em>',
-  sub:'Coloque Amadeu Brutus na final do The Voice Brasil.',
+  titulo:'Ele é <em>finalista</em>',
+  sub:'Agora é a Grande Final: 20 de dezembro, às 18h, no SBT e no Disney+. Preparem a torcida pelo Amadeu Brutus.',
   videos:[
    {id:'UJ-K_vaYQ4s',musica:'Ordinary',fase:'Audições às Cegas',formato:'h'},
    {id:'PzbhZEQUvJw',musica:'Chão de Giz',fase:'Batalhas · com Damatta',formato:'v'},
@@ -116,7 +116,7 @@ document.querySelectorAll('[data-ab-voto]').forEach(b=>{
  const P=VOTO.palco,hero=P&&document.querySelector(P.dobra);if(!hero)return;
  const telao=/[?&]telao(=|&|$)/.test(location.search);
  if(telao)document.documentElement.classList.add('ab-telao');
- const st=el('div','ab-palco-voto');st.setAttribute('role','region');st.setAttribute('aria-label','Votação do The Voice Brasil: assista e vote');
+ const st=el('div','ab-palco-voto');st.setAttribute('role','region');st.setAttribute('aria-label','Final do The Voice Brasil: assista e torça');
  const pontos=P.videos.map((v,i)=>'<i data-i="'+i+'"></i>').join('');
  st.innerHTML='<div class="ab-pv-tela"><div class="ab-pv-video" data-formato="'+P.videos[0].formato+'"><div class="ab-pv-player"></div>'+
   '<div class="ab-pv-ctl"><button type="button" class="ab-pv-som" aria-pressed="false"><span aria-hidden="true">🔇</span> <span class="ab-pv-som-txt">Ativar som</span></button></div></div>'+
@@ -124,11 +124,11 @@ document.querySelectorAll('[data-ab-voto]').forEach(b=>{
   '<div class="ab-pv-painel"><p class="ab-pv-kicker">'+T.programa+' · '+T.final+'</p>'+
   '<h2 class="ab-pv-titulo">'+P.titulo+'</h2><p class="ab-pv-sub">'+P.sub+'</p>'+
   '<div class="ab-pv-qr-slot"></div><div class="ab-pv-botao-slot"></div>'+
-  '<ol class="ab-pv-passos"><li><b>1</b><span><span class="so-tela">Aponte a câmera do celular para o QR Code</span><span class="so-cel">Toque em <strong>Votar agora</strong></span></span></li><li><b>2</b><span>Role até o <strong>Time Paulo</strong>, o último da lista</span></li><li><b>3</b><span>Toque em <strong>Amadeu Brutus</strong>, o primeiro nome</span></li></ol>'+
-  '<p class="ab-pv-mais"><strong>Vote quantas vezes quiser</strong> · '+VOTO.url.replace(/^https?:\/\//,'').replace(/\/$/,'')+'</p>'+
+  '<ol class="ab-pv-passos"><li><b>1</b><span><span class="so-tela">Aponte a câmera do celular para o QR Code</span><span class="so-cel">Toque em <strong>Acompanhar a final</strong></span></span></li><li><b>2</b><span>Prepare a torcida para <strong>20/12 às 18h</strong></span></li><li><b>3</b><span>Assim que a votação oficial abrir, a gente chama aqui</span></li></ol>'+
+  '<p class="ab-pv-mais"><strong>Regras da votação ainda a divulgar pelo SBT</strong> · '+VOTO.url.replace(/^https?:\/\//,'').replace(/\/$/,'')+'</p>'+
   '<p class="ab-pv-links"><a href="#contato" data-assunto="Shows e contratações">Contratar show</a><a href="#proximos-shows">Agenda da semana <span aria-hidden="true">↓</span></a></p></div>';
  const qr=link('ab-pv-qr');qr.appendChild(qrImg());qr.querySelector('img').loading='eager';st.querySelector('.ab-pv-qr-slot').replaceWith(qr);
- st.querySelector('.ab-pv-botao-slot').replaceWith(link('ab-pv-botao','<span class="ab-voto-ponto" aria-hidden="true"></span>Votar agora <span aria-hidden="true">↗</span>'));
+ st.querySelector('.ab-pv-botao-slot').replaceWith(link('ab-pv-botao','<span class="ab-voto-ponto" aria-hidden="true"></span>Acompanhar a final <span aria-hidden="true">↗</span>'));
  hero.appendChild(st);
  const caixa=st.querySelector('.ab-pv-video'),somB=st.querySelector('.ab-pv-som');
  let i=0,player=null,ligado=false,visivel=true;
@@ -162,7 +162,7 @@ document.querySelectorAll('[data-ab-voto]').forEach(b=>{
 
 /* selo flutuante: fixo o tempo todo depois da primeira dobra, sem opção de fechar */
 if(VOTO.flutuante){
- const s=el('aside','ab-voto-selo');s.setAttribute('aria-label','Votação do The Voice Brasil');
+ const s=el('aside','ab-voto-selo');s.setAttribute('aria-label','Final do The Voice Brasil');
  const cartao=link('ab-voto-selo-cartao');
  cartao.append(qrImg(),el('span','ab-voto-selo-txt','<small>'+T.programa+'</small><strong>'+T.chamada+'</strong><span>'+T.apoio+'</span>'));
  const abrir=link('ab-voto-selo-pilula','<span class="ab-voto-ponto" aria-hidden="true"></span>'+T.botao+' <span aria-hidden="true">↗</span>');
