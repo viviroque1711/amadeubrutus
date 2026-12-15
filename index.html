@@ -1165,12 +1165,13 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .ab-ouvir-spotify .spotify-frame-label{display:none}
 .ab-ouvir-spotify .spotify-frame-wrap{padding:0;border:0;background:none;box-shadow:none}
 /* vídeos: uma grade que ocupa a largura toda */
-.ab-videos-grade{grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr));grid-template-areas:"lk va vb" "fy va vb";align-items:stretch;margin-bottom:clamp(36px,6vh,60px)}
-.ab-videos-grade>.ab-yt-card:nth-child(1){grid-area:lk}.ab-videos-grade>.ab-yt-card:nth-child(2){grid-area:fy}
+.ab-videos-grade{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr) repeat(2,minmax(0,1fr));grid-template-areas:"sm lk va vb" "sm fy va vb";align-items:stretch;margin-bottom:clamp(36px,6vh,60px)}
+.ab-videos-grade>.ab-yt-card:nth-child(1){grid-area:sm}.ab-videos-grade>.ab-yt-card:nth-child(2){grid-area:lk}.ab-videos-grade>.ab-yt-card:nth-child(3){grid-area:fy}
 .ab-videos-grade .ab-clipe-a{grid-area:va}.ab-videos-grade .ab-clipe-b{grid-area:vb}
 .ab-videos-grade .ab-clipe{aspect-ratio:auto;height:100%;min-height:420px}
 .ab-videos-grade .ab-yt-card h3{margin-top:14px}
-@media(max-width:900px){.ab-videos-grade{grid-template-columns:1fr 1fr;grid-template-areas:"lk lk" "fy fy" "va vb"}.ab-videos-grade .ab-clipe{min-height:0;aspect-ratio:9/14;height:auto}}
+.ab-videos-grade>.ab-yt-card:nth-child(1){display:flex;flex-direction:column}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-voto-palco,.ab-videos-grade>.ab-yt-card:nth-child(1)>.ab-yt-play{flex:1;min-height:0}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-yt-play{height:100%;aspect-ratio:auto;min-height:360px}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-yt-play img{width:100%;height:100%;object-fit:cover}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-voto-tela,.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-tv-btn{display:none!important}
+@media(max-width:900px){.ab-videos-grade{grid-template-columns:1fr 1fr;grid-template-areas:"sm sm" "lk lk" "fy fy" "va vb"}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-yt-play{min-height:0!important;height:auto!important;aspect-ratio:4/5!important}.ab-videos-grade .ab-clipe{min-height:0;aspect-ratio:9/14;height:auto}}
 /* notícias em duas colunas */
 @media(min-width:1000px){.ab-materias.ab-notas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,5vw,80px)}}
 /* Contrate o Amadeu */
@@ -1412,6 +1413,13 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
     <p class="ab-kicker">Performances e interpretações</p>
     <h2 class="ab-titulo" id="aovivo-titulo">Ví<em>deos</em></h2>
     <div class="ab-yt-grade ab-videos-grade">
+      <article class="ab-yt-card">
+        <button type="button" class="ab-yt-play" data-yt="VndoklUsgf0" aria-label="Assistir Use Somebody, a apresentação da Semifinal do The Voice Brasil">
+          <img src="https://i.ytimg.com/vi/VndoklUsgf0/hqdefault.jpg" alt="Amadeu Brutus canta Use Somebody na Semifinal do The Voice Brasil 2026" width="480" height="360" loading="lazy" decoding="async" style="object-fit:cover">
+          <span class="ab-play" aria-hidden="true">▶</span>
+        </button>
+        <h3>Use Somebody</h3><p>Semifinal do The Voice Brasil: a apresentação dos 57,9% que levou Amadeu à Grande Final</p>
+      </article>
       <article class="ab-yt-card">
         <button type="button" class="ab-yt-play" data-yt="CD8VL1hZtwI" aria-label="Assistir Last Kiss, cover de Pearl Jam">
           <img src="public/images/web/amadeu-brutus-last-kiss-pearl-jam.webp" alt="Capa de Last Kiss, cover de Pearl Jam por Amadeu Brutus" width="1280" height="721" loading="lazy" decoding="async">
