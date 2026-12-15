@@ -1,0 +1,38 @@
+/* Amadeu Brutus — contagem regressiva para a Grande Final (agenda) e ajustes do site no celular */
+.ab-contagem-intro{max-width:620px;margin:0 0 clamp(26px,4vh,40px);color:#d6d7dc;font-size:clamp(15px,1.2vw,17px);line-height:1.6}
+.ab-contagem .ab-local h3{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+.ab-contagem .ab-local p{max-width:520px}
+.ab-contagem-final .ab-local h3,.ab-contagem-final .ab-data strong{color:var(--ab-vermelho,#ff263d)}
+
+@media(max-width:700px){
+ /* agenda: data em cima, texto com a largura toda */
+ .ab-contagem{grid-template-columns:1fr!important;gap:6px!important;text-align:left}
+ .ab-contagem .ab-data{display:flex;align-items:baseline;gap:10px}
+ .ab-contagem .ab-hora:empty{display:none}
+ .ab-pronto .ab-agenda .ab-show,.ab-pronto .ab-agenda .ab-show:nth-child(even){transform:translateY(24px)}
+ .ab-pronto .ab-agenda .ab-show.ab-visivel{transform:none}
+
+ /* notícias: data numa linha só, texto centralizado na tela */
+ .ab-nota{grid-template-columns:1fr!important;gap:10px!important}
+ .ab-nota-data{display:flex!important;align-items:baseline;gap:8px}
+ .ab-nota-data b{font-size:2.4rem!important}
+ .ab-nota-data span{margin-top:0!important}
+
+ /* vídeos: botões saem de cima do vídeo e ficam logo abaixo dele */
+ #the-voice .ab-voto,#videos .ab-voto{position:static!important;width:auto!important;flex-direction:row!important;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:10px}
+ #the-voice .ab-voto-cartao,#videos .ab-voto-cartao{display:none!important}
+
+ /* rodapé fixo: Votar e Contratar lado a lado, sem cobrir o texto */
+ .ab-fixo{right:calc(50% + 4px)!important;padding:16px 8px!important;font-size:12px!important}
+ .ab-voto-selo,.ab-voto-selo.acima-do-fixo{left:calc(50% + 4px)!important;right:12px!important;bottom:12px!important}
+ .ab-voto-selo-pilula{width:100%;justify-content:center;padding:16px 8px!important;font-size:12px!important}
+ body{padding-bottom:76px}
+}
+@media(max-width:700px){
+ .ab-contagem .ab-data span{display:inline-flex!important;align-items:center;gap:8px}
+ .ab-contagem .ab-data .ab-hoje{margin:0!important}
+ .ab-fixo,.ab-voto-selo-pilula{height:50px;display:flex!important;align-items:center;justify-content:center;white-space:nowrap;letter-spacing:.1em!important;font-size:11.5px!important;box-sizing:border-box}
+ .ab-fixo{transform:translateY(140%)}.ab-fixo.ativo{transform:none}
+ .ab-voto-selo-pilula{gap:7px}
+}
+.ab-contagem-tag{margin:0 0 4px!important;color:var(--ab-vermelho,#ff263d)!important;font-size:11px!important;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
