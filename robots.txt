@@ -388,6 +388,22 @@ Disallow: /public/images/foto-amadeu-brutus-16.jpeg
 Disallow: /public/images/foto-amadeu-brutus-17.jpeg
 Disallow: /supabase/
 
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /public/videos/
+Allow: /public/videos/web/
+Disallow: /public/images/Amadeu
+Disallow: /public/audio/Amadeu
+Disallow: /public/audio/amadeubrutus
+Disallow: /Amadeu
+Disallow: /amadeu-brutus-video-original.mp4
+Disallow: /public/images/web/amadeu-brutus-the-voice-
+Disallow: /public/images/foto-amadeu-brutus-11.jpeg
+Disallow: /public/images/foto-amadeu-brutus-12.jpeg
+Disallow: /public/images/foto-amadeu-brutus-16.jpeg
+Disallow: /public/images/foto-amadeu-brutus-17.jpeg
+Disallow: /supabase/
+
 # Demais crawlers não bloqueados por regras específicas também podem rastrear.
 User-agent: *
 Allow: /

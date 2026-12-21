@@ -1,0 +1,24 @@
+name: Amadeu Brutus · avisa buscadores (IndexNow)
+
+# A Hostinger publica o site sozinha a cada atualização do ramo main.
+# Depois disso, este aviso conta ao Bing (ChatGPT, Copilot) e aos demais buscadores do IndexNow
+# que as páginas do site mudaram. Nunca derruba nada: só informa o resultado.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Espera a Hostinger publicar e avisa os buscadores
+        continue-on-error: true
+        run: sleep 120 && node .github/scripts/amadeu-brutus-indexnow.mjs https://www.amadeubrutus.com.br .
