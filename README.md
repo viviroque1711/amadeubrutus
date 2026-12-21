@@ -1,13 +1,17 @@
 # Amadeu Brutus — presença digital oficial
 
+**Site oficial de Amadeu Brutus, campeão do The Voice Brasil 2026: https://www.amadeubrutus.com.br/**
+
+Este repositório guarda o código-fonte do site. A versão oficial, para fãs, imprensa e contratação de shows, é sempre https://www.amadeubrutus.com.br/.
+
 Projeto de desenvolvimento do site oficial de **Amadeu Brutus**, com foco em presença digital, divulgação de música, agenda de apresentações, lançamentos e conversão de oportunidades de contratação.
 
 ## Repositório e publicação
 
 - Repositório: https://github.com/viviroque1711/amadeubrutus
 - Branch principal: `main`
-- Domínio de produção previsto: https://www.amadeubrutus.com.br/
-- Hospedagem prevista: Hostinger Business
+- Site oficial (no ar): https://www.amadeubrutus.com.br/
+- Hospedagem: Hostinger Business
 - Tipo de publicação: site estático HTML, CSS e JavaScript; não depende de `package.json`.
 
 ## Estrutura atual
