@@ -100,6 +100,17 @@
    }
   },
   {
+"@type": "VideoObject",
+"@id": "https://www.amadeubrutus.com.br/#video-campeao",
+"name": "Amadeu Brutus, campeão do The Voice Brasil 2026, agradece ao Brasil",
+"description": "Vídeo oficial do The Voice Brasil: Amadeu Brutus, do Time Paulo Ricardo, agradece depois de vencer a Grande Final de 20 de dezembro de 2026 com 43,01% dos votos.",
+"thumbnailUrl": "https://i.ytimg.com/vi/NYHnDtG6uh0/hqdefault.jpg",
+"uploadDate": "2026-12-20T21:00:00-03:00",
+"embedUrl": "https://www.youtube.com/embed/NYHnDtG6uh0",
+"contentUrl": "https://www.youtube.com/shorts/NYHnDtG6uh0",
+"about": {"@id": "https://www.amadeubrutus.com.br/#artista"}
+},
+{
    "@type": "VideoObject",
    "@id": "https://amadeubrutus.com.br/#video-semifinal",
    "name": "Amadeu disputa vaga na Final do The Voice Brasil | Semifinal | The Voice Brasil 2026",
@@ -1044,13 +1055,14 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .ab-ouvir-spotify .spotify-frame-label{display:none}
 .ab-ouvir-spotify .spotify-frame-wrap{padding:0;border:0;background:none;box-shadow:none}
 /* vídeos: uma grade que ocupa a largura toda */
-.ab-videos-grade{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr) repeat(2,minmax(0,1fr));grid-template-areas:"sm lk va vb" "sm fy va vb";align-items:stretch;margin-bottom:clamp(36px,6vh,60px)}
-.ab-videos-grade>.ab-yt-card:nth-child(1){grid-area:sm}.ab-videos-grade>.ab-yt-card:nth-child(2){grid-area:lk}.ab-videos-grade>.ab-yt-card:nth-child(3){grid-area:fy}
+.ab-videos-grade{grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"sm se lk va" "sm se fy vb";align-items:stretch;margin-bottom:clamp(36px,6vh,60px)}
+.ab-videos-grade>.ab-yt-card:nth-child(1){grid-area:sm}.ab-videos-grade>.ab-yt-card:nth-child(2){grid-area:se}.ab-videos-grade>.ab-yt-card:nth-child(3){grid-area:lk}.ab-videos-grade>.ab-yt-card:nth-child(4){grid-area:fy}
 .ab-videos-grade .ab-clipe-a{grid-area:va}.ab-videos-grade .ab-clipe-b{grid-area:vb}
 .ab-videos-grade .ab-clipe{aspect-ratio:auto;height:100%;min-height:420px}
 .ab-videos-grade .ab-yt-card h3{margin-top:14px}
 .ab-videos-grade>.ab-yt-card:nth-child(1){display:flex;flex-direction:column}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-voto-palco,.ab-videos-grade>.ab-yt-card:nth-child(1)>.ab-yt-play{flex:1;min-height:0}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-yt-play{height:100%;aspect-ratio:auto;min-height:360px}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-yt-play img{width:100%;height:100%;object-fit:cover}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-voto-tela,.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-tv-btn{display:none!important}
-@media(max-width:900px){.ab-videos-grade{grid-template-columns:1fr 1fr;grid-template-areas:"sm sm" "lk lk" "fy fy" "va vb"}.ab-videos-grade>.ab-yt-card:nth-child(1) .ab-yt-play{min-height:0!important;height:auto!important;aspect-ratio:4/5!important}.ab-videos-grade .ab-clipe{min-height:0;aspect-ratio:9/14;height:auto}}
+.ab-videos-grade>.ab-yt-card:nth-child(2){display:flex;flex-direction:column}.ab-videos-grade>.ab-yt-card:nth-child(2) .ab-voto-palco,.ab-videos-grade>.ab-yt-card:nth-child(2)>.ab-yt-play{flex:1;min-height:0}.ab-videos-grade>.ab-yt-card:nth-child(2) .ab-yt-play{height:100%;aspect-ratio:auto;min-height:360px}.ab-videos-grade>.ab-yt-card:nth-child(2) .ab-yt-play img{width:100%;height:100%;object-fit:cover}.ab-videos-grade>.ab-yt-card:nth-child(2) .ab-voto-tela,.ab-videos-grade>.ab-yt-card:nth-child(2) .ab-tv-btn{display:none!important}
+@media(max-width:900px){.ab-videos-grade{grid-template-columns:1fr 1fr;grid-template-areas:"sm se" "lk lk" "fy fy" "va vb"}.ab-videos-grade>.ab-yt-card:nth-child(-n+2) .ab-yt-play{min-height:0!important;height:auto!important;aspect-ratio:9/14!important}.ab-videos-grade .ab-clipe{min-height:0;aspect-ratio:9/14;height:auto}}
 /* notícias em duas colunas */
 @media(min-width:1000px){.ab-materias.ab-notas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,5vw,80px)}}
 /* Contrate o Amadeu */
@@ -1282,6 +1294,11 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
       <li class="ab-ato" data-luz="vermelho">
         <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">05</span><p class="ab-ato-fase">Semifinal · <time>13/12/2026</time></p><h3>A vaga na <em>Grande Final</em></h3><p>Na Semifinal, Amadeu Brutus subiu ao palco pelo Time Paulo Ricardo com “Use Somebody”, de Kings of Leon, para disputar a vaga na final, e conseguiu: com 57,9% dos votos, está na Grande Final do The Voice Brasil.</p></div>
         <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="VndoklUsgf0" aria-label="Assistir Use Somebody na Semifinal no YouTube"><img class="ab-cartao-foto" src="https://i.ytimg.com/vi/VndoklUsgf0/hqdefault.jpg" data-yt-capa="VndoklUsgf0" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Semifinal · 13/12</span><span class="ab-cartao-musica">“Use Somebody”</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/shorts/VndoklUsgf0" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
+      </li>
+      <li class="ab-ato" data-luz="dourado">
+        <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">06</span><p class="ab-ato-fase">Grande Final · <time>20/12/2026</time></p><h3>Campeão do <em>The Voice Brasil</em></h3><p>Na Grande Final, Amadeu Brutus venceu como campeão do Time Paulo Ricardo e, na decisão, conquistou o título com 43,01% dos votos. No vídeo oficial, o campeão agradece ao Brasil.</p></div>
+        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="NYHnDtG6uh0" aria-label="Assistir o agradecimento do campeão no YouTube"><img class="ab-cartao-foto" src="https://i.ytimg.com/vi/NYHnDtG6uh0/hqdefault.jpg" data-yt-capa="NYHnDtG6uh0" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Grande Final · 20/12</span><span class="ab-cartao-musica">“Obrigado, Brasil!”</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/shorts/NYHnDtG6uh0" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
+      </li>
     </ol>
   </div>
 </section>
@@ -1291,6 +1308,13 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
     <p class="ab-kicker">Performances e interpretações</p>
     <h2 class="ab-titulo" id="aovivo-titulo">Ví<em>deos</em></h2>
     <div class="ab-yt-grade ab-videos-grade">
+      <article class="ab-yt-card">
+        <button type="button" class="ab-yt-play" data-yt="NYHnDtG6uh0" aria-label="Assistir o agradecimento de Amadeu Brutus, campeão do The Voice Brasil">
+          <img src="https://i.ytimg.com/vi/NYHnDtG6uh0/hqdefault.jpg" alt="Amadeu Brutus agradece ao Brasil depois de vencer o The Voice Brasil 2026" width="480" height="360" loading="lazy" decoding="async" style="object-fit:cover">
+          <span class="ab-play" aria-hidden="true">▶</span>
+        </button>
+        <h3>Obrigado, Brasil!</h3><p>O campeão do The Voice Brasil 2026 agradece: vídeo oficial do programa</p>
+      </article>
       <article class="ab-yt-card">
         <button type="button" class="ab-yt-play" data-yt="VndoklUsgf0" aria-label="Assistir Use Somebody, a apresentação da Semifinal do The Voice Brasil">
           <img src="https://i.ytimg.com/vi/VndoklUsgf0/hqdefault.jpg" alt="Amadeu Brutus canta Use Somebody na Semifinal do The Voice Brasil 2026" width="480" height="360" loading="lazy" decoding="async" style="object-fit:cover">
@@ -1326,7 +1350,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
     <div class="ab-materias ab-notas">
       <article class="ab-materia ab-nota" data-luz="dourado">
         <time class="ab-nota-data" datetime="2026-12-20"><b>20</b><span>dez</span><small>2026</small></time>
-        <div><p class="ab-etapa">Campeão</p><h3>Amadeu Brutus é o campeão do The Voice Brasil 2026</h3><p>Deu Amadeu! Na Grande Final, em 20 de dezembro, ao vivo no SBT e no Disney+, Amadeu Brutus venceu a primeira fase como <strong>campeão do Time Paulo Ricardo</strong> e, na decisão, conquistou o título com <strong>43,01% dos votos</strong>. Obrigado, Brasil, por cada voto.</p><p>Para shows e eventos: <a href="#contato" data-assunto="Shows e contratações">contrate o campeão do The Voice Brasil</a>.</p></div>
+        <div><p class="ab-etapa">Campeão</p><h3>Amadeu Brutus é o campeão do The Voice Brasil 2026</h3><p>Deu Amadeu! Na Grande Final, em 20 de dezembro, ao vivo no SBT e no Disney+, Amadeu Brutus venceu a primeira fase como <strong>campeão do Time Paulo Ricardo</strong> e, na decisão, conquistou o título com <strong>43,01% dos votos</strong>. Obrigado, Brasil, por cada voto.</p><p class="ab-nota-links"><a class="ab-link" href="https://www.youtube.com/shorts/NYHnDtG6uh0" target="_blank" rel="noopener noreferrer">Ver o agradecimento do campeão no YouTube <span aria-hidden="true">↗</span></a></p><p>Para shows e eventos: <a href="#contato" data-assunto="Shows e contratações">contrate o campeão do The Voice Brasil</a>.</p></div>
       </article>
       <article class="ab-materia ab-nota" data-luz="vermelho">
         <time class="ab-nota-data" datetime="2026-12-14"><b>14</b><span>dez</span><small>2026</small></time>
@@ -1817,7 +1841,7 @@ document.querySelectorAll('[data-assunto]').forEach(b=>b.addEventListener('click
  requestAnimationFrame(quadro);
 })();
 </script>
-<script src="/public/js/amadeu-brutus-campeao-the-voice.js" defer></script>
+<script src="/public/js/amadeu-brutus-campeao-the-voice-obrigado.js" defer></script>
 <script>/* capa do YouTube: se a versão grande não existir, usa a padrão */document.querySelectorAll('img[data-yt-capa]').forEach(i=>{const t=()=>{if(i.naturalWidth&&i.naturalWidth<=120&&!i.dataset.f){i.dataset.f=1;i.src='https://i.ytimg.com/vi/'+i.dataset.ytCapa+'/hqdefault.jpg'}};i.addEventListener('error',()=>{if(!i.dataset.f){i.dataset.f=1;i.src='https://i.ytimg.com/vi/'+i.dataset.ytCapa+'/hqdefault.jpg'}});i.complete?t():i.addEventListener('load',t)})</script>
 <script src="/public/js/amadeu-brutus-espelhamento-tv.js" defer></script>
 </body>
