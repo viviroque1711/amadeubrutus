@@ -1,9 +1,9 @@
 {
- "semana": "15/12 a 20/12",
- "semana_extenso": "15 a 20 de dezembro",
+ "semana": "22/12 a 27/12",
+ "semana_extenso": "22 a 27 de dezembro",
  "shows": [
   {
-   "data": "2026-12-15",
+   "data": "2026-12-22",
    "dia": "Terça-feira",
    "periodo": "",
    "hora": "18:30",
@@ -13,7 +13,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-16",
+   "data": "2026-12-23",
    "dia": "Quarta-feira",
    "periodo": "",
    "hora": "18:30",
@@ -23,7 +23,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-17",
+   "data": "2026-12-24",
    "dia": "Quinta-feira",
    "periodo": "Almoço",
    "hora": "12:00",
@@ -33,7 +33,7 @@
    "cidade": "São Paulo"
   },
   {
-   "data": "2026-12-17",
+   "data": "2026-12-24",
    "dia": "Quinta-feira",
    "periodo": "Noite",
    "hora": "20:00",
@@ -43,7 +43,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-18",
+   "data": "2026-12-25",
    "dia": "Sexta-feira",
    "privado": true,
    "periodo": "",
@@ -54,7 +54,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-19",
+   "data": "2026-12-26",
    "dia": "Sábado",
    "privado": true,
    "periodo": "",
@@ -65,7 +65,7 @@
    "cidade": ""
   },
   {
-   "data": "2026-12-20",
+   "data": "2026-12-27",
    "dia": "Domingo",
    "periodo": "Almoço",
    "hora": "13:00",
@@ -75,7 +75,7 @@
    "cidade": "Guarulhos"
   },
   {
-   "data": "2026-12-20",
+   "data": "2026-12-27",
    "dia": "Domingo",
    "periodo": "Noite",
    "hora": "17:00",
