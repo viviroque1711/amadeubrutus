@@ -1260,11 +1260,11 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 
 <section class="ab-sec ab-agenda" id="proximos-shows" aria-labelledby="agenda-titulo">
   <div class="ab-wrap">
-    <p class="ab-kicker">Agenda da semana · 21 a 27 de dezembro</p>
+    <p class="ab-kicker">Agenda · 22 de dezembro</p>
     <h2 class="ab-titulo" id="agenda-titulo">Próximos <em>shows</em></h2>
     <ol class="ab-shows">
-      <li class="ab-show" data-dia="2026-12-21"><div class="ab-data"><strong>21/12</strong><span>Segunda</span></div><div class="ab-local"><h3>Talk Music Brasil</h3><p>Amadeu Brutus, campeão do The Voice Brasil 2026, no Talk Music Brasil</p></div><time class="ab-hora" datetime="2026-12-21">A confirmar</time></li>
-      <li class="ab-show ab-show-breve"><div class="ab-data"><strong>22–27</strong><span>Dezembro</span></div><div class="ab-local"><h3>Novas datas em breve</h3><p>A agenda do campeão está sendo fechada. Para shows e eventos, fale com a produção.</p></div><span class="ab-hora">Em breve</span></li>
+      <li class="ab-show" data-dia="2026-12-22"><div class="ab-data"><strong>22/12</strong><span>Terça</span></div><div class="ab-local"><h3>Talk Music Brasil</h3><p>Amadeu Brutus, campeão do The Voice Brasil 2026, no Talk Music Brasil</p></div><time class="ab-hora" datetime="2026-12-22">A confirmar</time></li>
+      <li class="ab-show ab-show-breve passou"><div class="ab-data"><strong>Em breve</strong></div><div class="ab-local"><h3>Novas datas em breve</h3><p>A agenda do campeão está sendo fechada. Para shows e eventos, fale com a produção.</p></div></li>
     </ol>
     <div class="ab-breve-acoes ab-agenda-acoes">
       <a class="ab-botao" href="#contato" data-assunto="Shows e contratações">Pedir orçamento de show <span aria-hidden="true">›</span></a>
@@ -1848,6 +1848,10 @@ document.querySelectorAll('[data-assunto]').forEach(a=>a.addEventListener('click
  const hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
  const itens=[...document.querySelectorAll('.ab-show[data-dia]')];
  itens.forEach(li=>{const d=li.dataset.dia;if(d<hoje)li.classList.add('passou');else if(d===hoje){const sp=li.querySelector('.ab-data span');if(sp&&!sp.querySelector('.ab-hoje'))sp.insertAdjacentHTML('beforeend','<b class="ab-hoje">Hoje</b>')}});
+ if(itens.length&&itens.every(li=>li.classList.contains('passou'))){
+  document.querySelector('.ab-show-breve')?.classList.remove('passou');
+  const k=document.querySelector('.ab-agenda .ab-kicker');if(k)k.textContent='Agenda';
+ }
 })();
 /* Entrada das listas ao rolar, como na agenda */
 (()=>{
