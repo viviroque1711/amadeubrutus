@@ -1220,6 +1220,11 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 /* contato de imprensa no lugar do WhatsApp */
 .ab-imprensa-btn{display:inline-flex;align-items:center;gap:10px;margin:22px 0 18px;padding:14px 20px;border:1px solid var(--ab-vermelho,#ff1f3d);color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
 .ab-imprensa-btn:hover,.ab-imprensa-btn:focus-visible{background:rgba(255,31,61,.14)}
+/* campos extras do formulário: imprensa e shows */
+.campos-extra{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;margin:0;padding:18px 0 4px;border:0;border-top:1px solid rgba(255,255,255,.1)}
+.campos-extra[hidden]{display:none}
+.campos-extra legend{padding:0;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#d9a032}
+@media(max-width:860px){.campos-extra{grid-template-columns:1fr}}
 /* matérias da imprensa sobre a vitória */
 .ab-imprensa-lista{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px}
 .ab-imprensa-lista a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
@@ -1529,6 +1534,19 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
       <div class="campo"><label for="c-email">Endereço de e-mail</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required maxlength="160"></div>
       <div class="campo campo-largo"><label for="c-assunto">Assunto</label>
         <select id="c-assunto" name="assunto" required><option value="" selected disabled>Selecione o assunto</option><option>Shows e contratações</option><option>Eventos particulares</option><option>Eventos corporativos</option><option>Imprensa e entrevistas</option><option>The Voice Brasil</option><option>Parcerias e publicidade</option><option>Projetos musicais</option><option>Fãs</option><option>Outro assunto</option></select></div>
+      <fieldset class="campos-extra" data-grupo="imprensa" hidden disabled><legend>Dados da pauta</legend>
+        <div class="campo"><label for="c-veiculo">Veículo</label><input id="c-veiculo" name="veiculo" type="text" placeholder="Jornal, programa, portal ou podcast" required maxlength="120"></div>
+        <div class="campo"><label for="c-formato">Formato</label><select id="c-formato" name="formato" required><option value="" selected disabled>Selecione o formato</option><option>TV</option><option>Rádio</option><option>Podcast</option><option>Portal ou site</option><option>Jornal ou revista</option><option>Redes sociais</option><option>Outro formato</option></select></div>
+        <div class="campo campo-largo"><label for="c-pauta">Pauta</label><input id="c-pauta" name="pauta" type="text" placeholder="Tema da entrevista ou da matéria" maxlength="200"></div>
+        <div class="campo"><label for="c-prazo">Data e prazo</label><input id="c-prazo" name="prazo" type="text" placeholder="Ex.: gravar até 10/01" maxlength="120"></div>
+        <div class="campo"><label for="c-transmissao">Ao vivo ou gravado</label><select id="c-transmissao" name="transmissao"><option value="" selected>Selecione</option><option>Ao vivo</option><option>Gravado</option><option>Ainda não sei</option></select></div>
+      </fieldset>
+      <fieldset class="campos-extra" data-grupo="show" hidden disabled><legend>Dados do evento</legend>
+        <div class="campo"><label for="c-data-evento">Data do evento</label><input id="c-data-evento" name="data_evento" type="date" required></div>
+        <div class="campo"><label for="c-cidade">Cidade e local</label><input id="c-cidade" name="cidade" type="text" placeholder="Ex.: São Paulo, Espaço Vila" required maxlength="120"></div>
+        <div class="campo"><label for="c-tipo-evento">Tipo de evento</label><input id="c-tipo-evento" name="tipo_evento" type="text" placeholder="Ex.: casamento, festa da empresa" maxlength="120"></div>
+        <div class="campo"><label for="c-publico">Público estimado</label><input id="c-publico" name="publico" type="text" inputmode="numeric" placeholder="Ex.: 300 pessoas" maxlength="60"></div>
+      </fieldset>
       <div class="campo campo-largo"><label for="c-mensagem">Mensagem</label><textarea id="c-mensagem" name="mensagem" rows="6" placeholder="Escreva sua mensagem..." required maxlength="4000"></textarea></div>
       <div class="campo-oculto" aria-hidden="true"><label for="c-site">Não preencha</label><input id="c-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="contato-acoes campo-largo">
@@ -1741,13 +1759,21 @@ function respirar(){
  const form=document.getElementById('contato-form');if(!form)return;
  const ENDPOINT='https://fwdqvhtsalgdohyfppsu.supabase.co/functions/v1/contato';
  const status=form.querySelector('.contato-status'),botao=form.querySelector('.contato-enviar'),sucesso=document.getElementById('contato-sucesso');
+ const GRUPOS={'Imprensa e entrevistas':'imprensa','The Voice Brasil':'imprensa','Shows e contratações':'show','Eventos particulares':'show','Eventos corporativos':'show'};
+ const DICAS={imprensa:'Conte mais sobre a pauta, o formato da entrevista e quem vai conduzir.',show:'Conte mais sobre o evento: horário, duração desejada e se o local já tem som e palco.'};
+ const assuntoSel=form.querySelector('#c-assunto'),msg=form.querySelector('#c-mensagem');
+ const atualizarGrupo=()=>{const g=GRUPOS[assuntoSel.value]||'';form.querySelectorAll('.campos-extra').forEach(f=>{const on=f.dataset.grupo===g;f.hidden=!on;f.disabled=!on});msg.placeholder=DICAS[g]||'Escreva sua mensagem...'};
+ assuntoSel.addEventListener('change',atualizarGrupo);
+ document.querySelectorAll('[data-assunto]').forEach(a=>a.addEventListener('click',()=>setTimeout(atualizarGrupo,0)));
+ form.addEventListener('reset',()=>setTimeout(atualizarGrupo,0));
  sucesso?.querySelector('.sucesso-novo')?.addEventListener('click',()=>{sucesso.hidden=true;form.hidden=false;form.querySelector('input')?.focus()});
  const avisar=(txt,tipo)=>{status.textContent=txt;status.className='contato-status campo-largo '+(tipo||'')};
  const marcar=campos=>{form.querySelectorAll('.campo').forEach(c=>c.classList.remove('erro'));campos.forEach(n=>form.querySelector('[name="'+n+'"]')?.closest('.campo')?.classList.add('erro'))};
  form.addEventListener('submit',async ev=>{
   ev.preventDefault();
   const d=Object.fromEntries(new FormData(form));d.pagina=location.pathname;
-  const faltando=['nome','sobrenome','telefone','email','assunto','mensagem'].filter(n=>!String(d[n]||'').trim()||!form.querySelector('[name="'+n+'"]').checkValidity());
+  const extras=[...form.querySelectorAll('.campos-extra:not([disabled]) [required]')].map(x=>x.name);
+  const faltando=['nome','sobrenome','telefone','email','assunto','mensagem',...extras].filter(n=>!String(d[n]||'').trim()||!form.querySelector('[name="'+n+'"]').checkValidity());
   if(String(d.telefone||'').replace(/\D/g,'').length<10&&!faltando.includes('telefone'))faltando.push('telefone');
   marcar(faltando);
   if(faltando.length){avisar('Confira os campos destacados.','falha');form.querySelector('.campo.erro input,.campo.erro select,.campo.erro textarea')?.focus();return}
