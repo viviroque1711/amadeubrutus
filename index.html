@@ -1225,6 +1225,9 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .campos-extra[hidden]{display:none}
 .campos-extra legend{padding:0;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#d9a032}
 @media(max-width:860px){.campos-extra{grid-template-columns:1fr}}
+/* nome da primeira dobra: BRUTUS com o fogo da vinheta (mesmo desenho de fogo do código da vinheta) e sem encostar no AMADEU */
+.hero-nome .nome-1{margin-bottom:.1em}
+.hero-nome .nome-2{line-height:.92;padding:0 .04em;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(0deg,#fff6dc 0%,#ffbe46 22%,#ff6e1a 42%,#ff263d 62%,#78020e 82%,#280004 100%) center/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px rgba(255,236,205,.5);text-shadow:none;filter:drop-shadow(0 0 22px rgba(255,60,30,.55)) drop-shadow(0 10px 32px rgba(0,0,0,.9))}
 /* matérias da imprensa sobre a vitória */
 .ab-imprensa-lista{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px}
 .ab-imprensa-lista a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
@@ -1974,5 +1977,28 @@ document.querySelectorAll('[data-assunto]').forEach(b=>b.addEventListener('click
 <script src="/public/js/amadeu-brutus-campeao-the-voice-abertura-holofotes.js" defer></script>
 <script>/* capa do YouTube: se a versão grande não existir, usa a padrão */document.querySelectorAll('img[data-yt-capa]').forEach(i=>{const t=()=>{if(i.naturalWidth&&i.naturalWidth<=120&&!i.dataset.f){i.dataset.f=1;i.src='https://i.ytimg.com/vi/'+i.dataset.ytCapa+'/hqdefault.jpg'}};i.addEventListener('error',()=>{if(!i.dataset.f){i.dataset.f=1;i.src='https://i.ytimg.com/vi/'+i.dataset.ytCapa+'/hqdefault.jpg'}});i.complete?t():i.addEventListener('load',t)})</script>
 <script src="/public/js/amadeu-brutus-espelhamento-tv.js" defer></script>
+<script>
+/* Fogo dentro do BRUTUS: mesmo ruído e mesma paleta do fogo da vinheta (assets-redes/fontes), desenhado num canvas pequeno e aplicado nas letras */
+(()=>{const el=document.querySelector('.hero-nome .nome-2');if(!el)return;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+function hash(i,j){let h=(i*374761393+j*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295}
+function noise(x,y){const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);const a=hash(i,j),b=hash(i+1,j),c=hash(i,j+1),d=hash(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y){let s=0,a=.5;for(let o=0;o<4;o++){s+=a*noise(x,y);x*=2.03;y*=2.03;a*=.5}return s}
+const PAL=[[0,[40,0,4]],[.28,[120,2,14]],[.48,[255,38,61]],[.66,[255,110,26]],[.82,[255,190,70]],[1,[255,246,220]]];
+function pal(v){v=cl(v);for(let k=1;k<PAL.length;k++)if(v<=PAL[k][0]){const[a,ca]=PAL[k-1],[b,cb]=PAL[k],f=(v-a)/(b-a);return[ca[0]+(cb[0]-ca[0])*f,ca[1]+(cb[1]-ca[1])*f,ca[2]+(cb[2]-ca[2])*f]}return PAL[PAL.length-1][1]}
+const cv=document.createElement('canvas'),c=cv.getContext('2d');let sw=0,sh=0,esc=1,img=null;
+function medir(){const r=el.getBoundingClientRect();const fs=parseFloat(getComputedStyle(el).fontSize)||200;sw=Math.max(40,Math.round(r.width/5));sh=Math.max(14,Math.round(r.height/5));cv.width=sw;cv.height=sh;img=c.createImageData(sw,sh);esc=(r.width/sw)*(300/fs)}
+function quadro(t){if(!img)medir();const d=img.data;
+ for(let j=0;j<sh;j++){const v=cl((j/sh-.06)/.86);for(let i=0;i<sw;i++){const x=i*esc,y=j*esc;
+  let n=fbm(x*.022,y*.009+t*3.2)*.75+fbm(x*.05+11,y*.02+t*5.5)*.35+fbm(x*.11+3,y*.05+t*8)*.15;
+  let f=n*1.6-(1-v)*.85+.2;f=f<.08?.08:f;const k=(j*sw+i)*4,[r,g,b]=pal(f);d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=255}}
+ c.putImageData(img,0,0);el.style.backgroundImage='url('+cv.toDataURL()+')'}
+const parado=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true,ult=0,t0=performance.now();
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(el);
+addEventListener('resize',()=>{img=null});
+function loop(now){if(vis&&!document.hidden&&now-ult>80){ult=now;quadro((now-t0)/1000)}requestAnimationFrame(loop)}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{medir();quadro(1.2);if(!parado)requestAnimationFrame(loop)});
+})();
+</script>
 </body>
 </html>
