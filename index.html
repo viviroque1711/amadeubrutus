@@ -121,7 +121,7 @@
    "name": "Amadeu Brutus vence o The Voice Brasil 2026",
    "description": "Vídeo oficial do The Voice Brasil: o anúncio de Amadeu Brutus, do Time Paulo Ricardo, como campeão do The Voice Brasil 2026, depois de cantar “Será” na decisão, com 43,01% dos votos.",
    "thumbnailUrl": [
-    "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-the-voice-sera-campeao.webp"
+    "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-the-voice-sera-campeao-holofotes.webp"
    ],
    "uploadDate": "2026-12-20T21:00:00-03:00",
    "embedUrl": "https://www.youtube.com/embed/Cmg6eAS-UUQ",
@@ -136,7 +136,7 @@
    "name": "Amadeu Brutus depois da vitória no The Voice Brasil 2026",
    "description": "Vídeo oficial do The Voice Brasil com Amadeu Brutus logo depois de vencer a Grande Final de 20 de dezembro de 2026.",
    "thumbnailUrl": [
-    "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-the-voice-pos-vitoria.webp"
+    "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-the-voice-primeiro-momento-holofotes.webp"
    ],
    "uploadDate": "2026-12-20T21:30:00-03:00",
    "embedUrl": "https://www.youtube.com/embed/L31baBgqHkQ",
@@ -151,7 +151,7 @@
    "name": "Amadeu Brutus, campeão do The Voice Brasil 2026, agradece ao Brasil",
    "description": "Vídeo oficial do The Voice Brasil: Amadeu Brutus, do Time Paulo Ricardo, agradece depois de vencer a Grande Final de 20 de dezembro de 2026 com 43,01% dos votos.",
    "thumbnailUrl": [
-    "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-the-voice-obrigado-brasil.webp"
+    "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-the-voice-obrigado-brasil-holofotes.webp"
    ],
    "uploadDate": "2026-12-20T21:00:00-03:00",
    "embedUrl": "https://www.youtube.com/embed/NYHnDtG6uh0",
@@ -227,7 +227,7 @@
    "@id": "https://www.amadeubrutus.com.br/#video-CD8VL1hZtwI",
    "name": "Last Kiss (Pearl Jam), versão acústica de Amadeu Brutus",
    "description": "Interpretação acústica de Amadeu Brutus para “Last Kiss”, no canal dele no YouTube.",
-   "thumbnailUrl": "https://i.ytimg.com/vi/CD8VL1hZtwI/hqdefault.jpg",
+   "thumbnailUrl": "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-last-kiss-pearl-jam-holofotes.webp",
    "uploadDate": "2023-10-11T13:30:11-07:00",
    "duration": "PT3M56S",
    "embedUrl": "https://www.youtube-nocookie.com/embed/CD8VL1hZtwI",
@@ -244,7 +244,7 @@
    "@id": "https://www.amadeubrutus.com.br/#video-HU2Gy0pi644",
    "name": "Fix You (Coldplay), versão acústica de Amadeu Brutus",
    "description": "Interpretação acústica de Amadeu Brutus para “Fix You”, no canal dele no YouTube.",
-   "thumbnailUrl": "https://i.ytimg.com/vi/HU2Gy0pi644/hqdefault.jpg",
+   "thumbnailUrl": "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-fix-you-coldplay-holofotes.webp",
    "uploadDate": "2023-09-27T12:15:22-07:00",
    "duration": "PT4M42S",
    "embedUrl": "https://www.youtube-nocookie.com/embed/HU2Gy0pi644",
@@ -1199,6 +1199,8 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .ab-cartao:has(img:is([data-yt-capa],[data-capa-pronta])) .ab-cartao-acao{position:absolute;left:14px;top:14px;margin:0;padding:9px 12px;background:rgba(0,0,0,.7);font-size:11px}
 .ab-cartao:has(img[data-capa-pronta]) .ab-cartao-acao{font-size:0!important;gap:0!important;padding:0!important;background:none!important;left:10px!important;top:10px!important}
 .ab-cartao:has(img[data-capa-pronta]) .ab-cartao-acao i{font-size:14px}
+/* Last Kiss e Fix You no mesmo formato 16:9, sem cortar a capa */
+.ab-videos-grade>.ab-yt-card:nth-child(2)>.ab-yt-play{flex:0 0 auto;height:auto;min-height:0;aspect-ratio:16/9}
 /* matérias da imprensa sobre a vitória */
 .ab-imprensa-lista{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px}
 .ab-imprensa-lista a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
@@ -1362,11 +1364,11 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
       </li>
       <li class="ab-ato" data-luz="dourado">
         <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">07</span><p class="ab-ato-fase">Grande Final · <time>20/12/2026</time></p><h3>Campeão do <em>The Voice Brasil</em></h3><p>Na Grande Final, Amadeu Brutus venceu como campeão do Time Paulo Ricardo e, na decisão, cantou “Será” e conquistou o título com 43,01% dos votos. Veja o momento do anúncio do campeão.</p></div>
-        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="Cmg6eAS-UUQ" aria-label="Assistir o momento em que Amadeu Brutus vence o The Voice Brasil"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-thumb-the-voice-sera-campeao.webp" data-yt-capa="Cmg6eAS-UUQ" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Grande Final · 20/12</span><span class="ab-cartao-musica">O anúncio do campeão</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/shorts/Cmg6eAS-UUQ" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
+        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="Cmg6eAS-UUQ" aria-label="Assistir o momento em que Amadeu Brutus vence o The Voice Brasil"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-thumb-the-voice-sera-campeao-holofotes.webp" data-yt-capa="Cmg6eAS-UUQ" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Grande Final · 20/12</span><span class="ab-cartao-musica">O anúncio do campeão</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/shorts/Cmg6eAS-UUQ" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
       </li>
       <li class="ab-ato" data-luz="dourado">
         <div class="ab-ato-texto"><span class="ab-ato-n" aria-hidden="true">08</span><p class="ab-ato-fase">Depois da vitória · <time>20/12/2026</time></p><h3>O primeiro momento <em>de campeão</em></h3><p>Logo depois do anúncio, o campeão do The Voice Brasil 2026 viveu os primeiros minutos com o título. Assista ao vídeo oficial do pós-vitória.</p></div>
-        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="L31baBgqHkQ" aria-label="Assistir o pós-vitória de Amadeu Brutus no YouTube"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-thumb-the-voice-pos-vitoria.webp" data-yt-capa="L31baBgqHkQ" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Depois da vitória</span><span class="ab-cartao-musica">O campeão</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/shorts/L31baBgqHkQ" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
+        <figure class="ab-moldura"><button type="button" class="ab-embed ab-cartao" data-yt="L31baBgqHkQ" aria-label="Assistir o pós-vitória de Amadeu Brutus no YouTube"><img class="ab-cartao-foto" src="public/images/web/cartoes/amadeu-brutus-thumb-the-voice-primeiro-momento-holofotes.webp" data-yt-capa="L31baBgqHkQ" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="ab-cartao-cone" aria-hidden="true"></span><span class="ab-cartao-fase">Depois da vitória</span><span class="ab-cartao-musica">O campeão</span><span class="ab-cartao-acao"><i aria-hidden="true">▶</i>Assistir no YouTube</span></button><figcaption>Vídeo oficial: <a href="https://www.youtube.com/shorts/L31baBgqHkQ" target="_blank" rel="noopener noreferrer">The Voice Brasil (SBT/Disney+)</a></figcaption></figure>
       </li>
     </ol>
   </div>
@@ -1380,21 +1382,21 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
     <div class="ab-yt-grade ab-videos-grade">
       <article class="ab-yt-card">
         <button type="button" class="ab-yt-play" data-yt="NYHnDtG6uh0" aria-label="Assistir o agradecimento de Amadeu Brutus, campeão do The Voice Brasil">
-          <img src="public/images/web/cartoes/amadeu-brutus-thumb-the-voice-obrigado-brasil.webp" alt="Amadeu Brutus agradece ao Brasil depois de vencer o The Voice Brasil 2026" width="1280" height="720" loading="lazy" decoding="async" style="object-fit:cover">
+          <img src="public/images/web/cartoes/amadeu-brutus-thumb-the-voice-obrigado-brasil-holofotes.webp" alt="Amadeu Brutus agradece ao Brasil depois de vencer o The Voice Brasil 2026" width="1280" height="720" loading="lazy" decoding="async" style="object-fit:cover">
           <span class="ab-play" aria-hidden="true">▶</span>
         </button>
         <h3>Obrigado, Brasil!</h3><p>O campeão do The Voice Brasil 2026 agradece: vídeo oficial do programa</p>
       </article>
       <article class="ab-yt-card">
         <button type="button" class="ab-yt-play" data-yt="CD8VL1hZtwI" aria-label="Assistir Last Kiss, cover de Pearl Jam">
-          <img src="public/images/web/amadeu-brutus-last-kiss-pearl-jam.webp" alt="Capa de Last Kiss, cover de Pearl Jam por Amadeu Brutus" width="1280" height="721" loading="lazy" decoding="async">
+          <img src="public/images/web/cartoes/amadeu-brutus-thumb-last-kiss-pearl-jam-holofotes.webp" alt="Amadeu Brutus com o violão no ombro sob os holofotes, capa do cover acústico de Last Kiss, de Pearl Jam" width="1280" height="720" loading="lazy" decoding="async">
           <span class="ab-play" aria-hidden="true">▶</span>
         </button>
         <h3>Last Kiss</h3><p>Cover de Pearl Jam, na voz de Amadeu Brutus</p>
       </article>
       <article class="ab-yt-card">
         <button type="button" class="ab-yt-play" data-yt="HU2Gy0pi644" aria-label="Assistir Fix You, cover de Coldplay">
-          <img src="public/images/web/amadeu-brutus-fix-you-coldplay.webp" alt="Capa de Fix You, cover de Coldplay por Amadeu Brutus" width="1280" height="722" loading="lazy" decoding="async">
+          <img src="public/images/web/cartoes/amadeu-brutus-thumb-fix-you-coldplay-holofotes.webp" alt="Amadeu Brutus de camisa preta sob os holofotes, capa do cover acústico de Fix You, de Coldplay" width="1280" height="720" loading="lazy" decoding="async">
           <span class="ab-play" aria-hidden="true">▶</span>
         </button>
         <h3>Fix You</h3><p>Cover de Coldplay, na voz de Amadeu Brutus</p>
