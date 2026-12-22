@@ -80,7 +80,6 @@
     "@type": "ContactPoint",
     "contactType": "Contratação de shows",
     "email": "contato@amadeubrutus.com.br",
-    "telephone": "+55-11-98742-2691",
     "url": "https://www.amadeubrutus.com.br/#contato",
     "areaServed": "BR",
     "availableLanguage": "pt-BR"
@@ -224,6 +223,20 @@
   },
   {
    "@type": "VideoObject",
+   "@id": "https://www.amadeubrutus.com.br/#video-cIMXKA6PO5I",
+   "name": "Amadeu Brutus: a jornada do campeão do The Voice Brasil 2026",
+   "description": "A jornada completa de Amadeu Brutus no The Voice Brasil 2026, do “Ordinary” nas Audições às Cegas ao título, com 43,01% dos votos: o “Peguei” de Paulo Ricardo, “Chão de Giz”, “Human”, “Primeiros Erros”, “Será” e o anúncio do campeão.",
+   "thumbnailUrl": "https://www.amadeubrutus.com.br/public/images/web/cartoes/amadeu-brutus-thumb-a-jornada-do-campeao-holofotes.webp",
+   "uploadDate": "2026-12-22T11:40:00-03:00",
+   "duration": "PT30M12S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/cIMXKA6PO5I",
+   "url": "https://www.youtube.com/watch?v=cIMXKA6PO5I",
+   "about": {
+    "@id": "https://www.amadeubrutus.com.br/#artista"
+   }
+  },
+  {
+   "@type": "VideoObject",
    "@id": "https://www.amadeubrutus.com.br/#video-CD8VL1hZtwI",
    "name": "Last Kiss (Pearl Jam), versão acústica de Amadeu Brutus",
    "description": "Interpretação acústica de Amadeu Brutus para “Last Kiss”, no canal dele no YouTube.",
@@ -351,7 +364,7 @@
      "name": "Como contratar Amadeu Brutus para shows e eventos?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Para contratar Amadeu Brutus, envie um pedido pelo formulário Contato para shows deste site, escolhendo o assunto “Shows e contratações”, ou fale com a produção pelo WhatsApp +55 11 98742-2691."
+      "text": "Para contratar Amadeu Brutus, envie um pedido pelo formulário Contato para shows deste site, escolhendo o assunto “Shows e contratações”. Para imprensa e entrevistas, use o mesmo formulário com o assunto “Imprensa e entrevistas”."
      }
     },
     {
@@ -918,7 +931,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .ab-breve-texto{max-width:52ch;margin:0 0 34px;color:#d6d6db;font-size:clamp(17px,1.4vw,20px);line-height:1.65}
 .ab-breve-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:22px 34px}
 .ab-breve-acoes .ab-botao{margin-top:0}
-.ab-botao-whats{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:4px;transition:color .2s,border-color .2s}.ab-botao-whats:hover{color:#25d366;border-color:#25d366}.ab-botao-whats svg{flex:none;color:#25d366}
+
 .ab-breve-nota{margin:28px 0 0;color:var(--ab-cinza);font-size:14px}.ab-breve-nota a{color:#fff}
 .ab-link-botao{background:none;border:0;padding:0;cursor:pointer;font:inherit}
 
@@ -1144,8 +1157,6 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .ab-prova-anima.virou p{opacity:1;transform:none}
 .ab-prova-anima.virou p:nth-child(2){transition-delay:.18s}.ab-prova-anima.virou p:nth-child(3){transition-delay:.36s}
 .ab-pronto .ab-agenda .ab-show{transition-delay:calc(var(--i,0)*160ms)}
-.ab-whats{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:14px 20px;border:1px solid #25d366;color:#fff;text-decoration:none;font:800 12px/1 var(--ab-corpo);letter-spacing:.12em;text-transform:uppercase;transition:background .3s}
-.ab-whats svg{color:#25d366}.ab-whats:hover{background:rgba(37,211,102,.12)}
 .site-footer{flex-wrap:wrap;align-items:center}
 .footer-roque{display:inline-flex;align-items:center;gap:12px;margin:10px auto 0;padding:8px 18px 8px 8px;border:1px solid rgba(192,138,30,.35);border-radius:999px;text-decoration:none;background:radial-gradient(120% 140% at 0 50%,rgba(192,138,30,.14),transparent 60%);transition:border-color .4s,box-shadow .4s}
 .footer-roque:hover{border-color:#C08A1E;box-shadow:0 0 34px rgba(192,138,30,.28)}
@@ -1201,6 +1212,14 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .ab-cartao:has(img[data-capa-pronta]) .ab-cartao-acao i{font-size:14px}
 /* Last Kiss e Fix You no mesmo formato 16:9, sem cortar a capa */
 .ab-videos-grade>.ab-yt-card:nth-child(2)>.ab-yt-play{flex:0 0 auto;height:auto;min-height:0;aspect-ratio:16/9}
+/* vídeo completo da jornada em destaque */
+.ab-jornada{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin:0 0 clamp(28px,5vh,48px)}
+.ab-jornada .ab-yt-play{aspect-ratio:16/9}.ab-jornada .ab-yt-play img{width:100%;height:100%;object-fit:cover}
+.ab-jornada h3{margin-top:6px}.ab-jornada-txt p:last-child{line-height:1.6}
+@media(max-width:900px){.ab-jornada{grid-template-columns:1fr}}
+/* contato de imprensa no lugar do WhatsApp */
+.ab-imprensa-btn{display:inline-flex;align-items:center;gap:10px;margin:22px 0 18px;padding:14px 20px;border:1px solid var(--ab-vermelho,#ff1f3d);color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
+.ab-imprensa-btn:hover,.ab-imprensa-btn:focus-visible{background:rgba(255,31,61,.14)}
 /* matérias da imprensa sobre a vitória */
 .ab-imprensa-lista{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px}
 .ab-imprensa-lista a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
@@ -1379,6 +1398,13 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
     <p class="ab-kicker">Vídeos · Performances e interpretações</p>
     <h2 class="ab-titulo" id="aovivo-titulo">Ao vivo: o show <em>do campeão</em></h2>
     <p class="ab-videos-tv"><a class="ab-link" href="#the-voice">Assista às 6 apresentações no The Voice Brasil, de “Ordinary” a “Será” <span aria-hidden="true">↑</span></a></p>
+    <article class="ab-yt-card ab-jornada">
+      <button type="button" class="ab-yt-play" data-yt="cIMXKA6PO5I" aria-label="Assistir A jornada do campeão, vídeo completo de Amadeu Brutus no The Voice Brasil 2026">
+        <img src="public/images/web/cartoes/amadeu-brutus-thumb-a-jornada-do-campeao-holofotes.webp" alt="Amadeu Brutus sorrindo com o troféu sob os holofotes, capa do vídeo A jornada do campeão do The Voice Brasil 2026" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="ab-play" aria-hidden="true">▶</span>
+      </button>
+      <div class="ab-jornada-txt"><p class="ab-etapa">Vídeo completo · 30 min</p><h3>A jornada do campeão</h3><p>Do “Ordinary” nas Audições às Cegas ao anúncio do campeão: o “Peguei” de Paulo Ricardo, “Chão de Giz”, “Human”, “Primeiros Erros” e “Será”, numa só história. Imagens: The Voice Brasil · SBT / Disney+.</p></div>
+    </article>
     <div class="ab-yt-grade ab-videos-grade">
       <article class="ab-yt-card">
         <button type="button" class="ab-yt-play" data-yt="NYHnDtG6uh0" aria-label="Assistir o agradecimento de Amadeu Brutus, campeão do The Voice Brasil">
@@ -1419,7 +1445,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
       </article>
       <article class="ab-materia ab-nota" data-luz="dourado">
         <time class="ab-nota-data" datetime="2026-12-21"><b>21</b><span>dez</span><small>2026</small></time>
-        <div><p class="ab-etapa">Na imprensa</p><h3>A vitória de Amadeu Brutus no The Voice Brasil 2026 na imprensa</h3><p>Portais de notícias e de TV noticiaram o título de Amadeu Brutus, campeão do The Voice Brasil 2026 pelo Time Paulo Ricardo, com 43,01% dos votos, o troféu, o prêmio de R$ 500 mil e o contrato com a Universal Music. Leia as matérias nos sites dos veículos:</p><ul class="ab-imprensa-lista"><li><a href="https://diariodopara.com.br/noticias/quem-e-amadeu-brutus-vencedor-do-the-voice-brasil-2026/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Diário do Pará</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026 com 43,01% dos votos na final</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://www.areavip.com.br/televisao/amadeu-brutus-e-o-grande-campeao-do-the-voice-brasil-2026/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Área VIP</span><span class="ab-manchete">Amadeu Brutus é o grande campeão do The Voice Brasil 2026</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://portaldatv.com.br/amadeu-brutus-vence-the-voice-brasil-2026/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Portal da TV</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026 e ganha R$ 500 mil</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://surgiu.com.br/2026/12/21/amadeu-brutus-vence-voice-brasil-premio/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Surgiu</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil e leva R$ 500 mil</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://scc10.com.br/cotidiano/entretenimento/amadeu-brutus-vence-the-voice-brasil-2026/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">SCC10</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026 com 43% dos votos</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://www.portaltvstreaming.com.br/2026/12/the-voice-brasil-consagra-amadeu-brutus.html" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Portal TV e Streaming</span><span class="ab-manchete">The Voice Brasil consagra Amadeu Brutus como o grande campeão de 2026</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://glp4.com/noticia/the-voice-brasil-ao-vivo-acompanhe-a-grande-final-e-descubra-quem-sera-o-campeao" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">GLP4</span><span class="ab-manchete">Cobertura ao vivo da Grande Final do The Voice Brasil</span><span aria-hidden="true" class="ab-seta">↗</span></a></li></ul></div>
+        <div><p class="ab-etapa">Na imprensa</p><h3>A vitória de Amadeu Brutus no The Voice Brasil 2026 na imprensa</h3><p>Portais de notícias e de TV noticiaram o título de Amadeu Brutus, campeão do The Voice Brasil 2026 pelo Time Paulo Ricardo, com 43,01% dos votos, o troféu, o prêmio de R$ 500 mil e o contrato com a Universal Music. Leia as matérias nos sites dos veículos:</p><ul class="ab-imprensa-lista"><li><a href="https://www.terra.com.br/diversao/musica/amadeu-brutus-vence-o-the-voice-brasil-2026-veja-videos-e-musicas,8e59eee0e138afeab1af4a36f48368defhqibdav.html" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Terra</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026; veja vídeos e músicas</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://www.oliberal.com/cultura/amadeu-brutus-vence-o-the-voice-brasil-2026-1.1206149" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">O Liberal</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://diariodopara.com.br/noticias/quem-e-amadeu-brutus-vencedor-do-the-voice-brasil-2026/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Diário do Pará</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026 com 43,01% dos votos na final</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://www.areavip.com.br/televisao/amadeu-brutus-e-o-grande-campeao-do-the-voice-brasil-2026/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Área VIP</span><span class="ab-manchete">Amadeu Brutus é o grande campeão do The Voice Brasil 2026</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://portaldatv.com.br/amadeu-brutus-vence-the-voice-brasil-2026/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Portal da TV</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026 e ganha R$ 500 mil</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://surgiu.com.br/2026/12/21/amadeu-brutus-vence-voice-brasil-premio/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Surgiu</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil e leva R$ 500 mil</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://scc10.com.br/cotidiano/entretenimento/amadeu-brutus-vence-the-voice-brasil-2026/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">SCC10</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026 com 43% dos votos</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://www.portaltvstreaming.com.br/2026/12/the-voice-brasil-consagra-amadeu-brutus.html" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Portal TV e Streaming</span><span class="ab-manchete">The Voice Brasil consagra Amadeu Brutus como o grande campeão de 2026</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://observatoriodatv.com.br/noticias/amadeu-brutus-vence-o-the-voice-brasil-2026-e-conquista-premio-de-r-500-mil" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Observatório da TV</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026 e conquista prêmio de R$ 500 mil</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://www.dgabc.com.br/Noticia/4375646/time-paulo-ricardo-venceo-o-the-voice-brasil-com-amadeu-brutus" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Diário do Grande ABC</span><span class="ab-manchete">Time Paulo Ricardo vence o The Voice Brasil com Amadeu Brutus</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://adnews.com.br/post/amadeu-brutus-vence-o-the-voice-brasil-2026-no-sbt" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Adnews</span><span class="ab-manchete">Amadeu Brutus vence o The Voice Brasil 2026 no SBT</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://pipocamoderna.com.br/2026/12/rock-anos-1980-vencedor-the-voice-brasil/" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">Pipoca Moderna</span><span class="ab-manchete">Rock dos anos 1980 define vencedor do The Voice Brasil</span><span aria-hidden="true" class="ab-seta">↗</span></a></li><li><a href="https://glp4.com/noticia/the-voice-brasil-ao-vivo-acompanhe-a-grande-final-e-descubra-quem-sera-o-campeao" target="_blank" rel="noopener noreferrer"><span class="ab-veiculo">GLP4</span><span class="ab-manchete">Cobertura ao vivo da Grande Final do The Voice Brasil</span><span aria-hidden="true" class="ab-seta">↗</span></a></li></ul></div>
       </article>
       <article class="ab-materia ab-nota" data-luz="vermelho">
         <time class="ab-nota-data" datetime="2026-12-20"><b>20</b><span>dez</span><small>2026</small></time>
@@ -1491,9 +1517,9 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
   <div class="contato-inner">
     <div class="contato-cabeca">
       <span class="contato-kicker">Shows, eventos e imprensa</span>
-      <h2 id="contato-titulo">Contato para <em>shows</em></h2>
-      <p>Conte a data, a cidade e o tipo de evento. A equipe do Amadeu responde com disponibilidade e orçamento.</p>
-      <a class="ab-whats" href="https://wa.me/5511987422691?text=Ol%C3%A1!%20Quero%20contratar%20um%20show%20do%20Amadeu%20Brutus." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Falar com a produção no WhatsApp</a>
+      <h2 id="contato-titulo">Contato para <em>shows</em> e imprensa</h2>
+      <p>Para shows, conte a data, a cidade e o tipo de evento: a equipe do Amadeu responde com disponibilidade e orçamento. Para imprensa e entrevistas, escolha o assunto “Imprensa e entrevistas”.</p>
+      <a class="ab-imprensa-btn" href="#contato" data-assunto="Imprensa e entrevistas">Contato para imprensa e entrevistas <span aria-hidden="true">›</span></a>
       <p class="contato-canais">Também nas redes: <a href="https://www.youtube.com/channel/UCOeXkpuNk-MxaWfkHGA1NNg?sub_confirmation=1" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://www.instagram.com/amadeubrutus/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.tiktok.com/@amadeubrutus" target="_blank" rel="noopener noreferrer">TikTok</a> · <a href="https://open.spotify.com/artist/0eRoINMstkO2cT60xL0uzo" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="https://music.apple.com/us/artist/amadeu-brutus/1657144260" target="_blank" rel="noopener noreferrer">Apple Music</a> · <a href="https://www.deezer.com/br/artist/191828317" target="_blank" rel="noopener noreferrer">Deezer</a></p>
     </div>
     <form class="contato-form" id="contato-form" novalidate>
@@ -1533,7 +1559,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
       <details class="ab-faq-item"><summary><h3>Onde assistir Amadeu Brutus no The Voice Brasil 2026?</h3></summary><p>O The Voice Brasil 2026 vai ao ar aos domingos, às 18h (horário de Brasília), no SBT, com transmissão simultânea no Disney+, onde os episódios também ficam disponíveis. As apresentações de Amadeu Brutus também estão reunidas na seção The Voice deste site.</p></details>
       <details class="ab-faq-item"><summary><h3>Como foi a votação do Amadeu Brutus no The Voice Brasil?</h3></summary><p>A votação do The Voice Brasil 2026 terminou na Grande Final, em 20 de dezembro de 2026, e Amadeu Brutus, do Time Paulo Ricardo, foi o campeão, com 43,01% dos votos na decisão. Obrigado a cada pessoa que votou!</p></details>
       <details class="ab-faq-item"><summary><h3>Onde ver Amadeu Brutus ao vivo?</h3></summary><p>Amadeu Brutus faz shows toda semana em bares, casas de show e eventos de São Paulo e da Grande São Paulo, como Guarulhos e Osasco. A agenda atualizada fica na seção Próximos shows deste site e na página de agenda.</p></details>
-      <details class="ab-faq-item"><summary><h3>Como contratar Amadeu Brutus para shows e eventos?</h3></summary><p>Para contratar Amadeu Brutus, envie um pedido pelo formulário Contato para shows deste site, escolhendo o assunto “Shows e contratações”, ou fale com a produção pelo WhatsApp +55 11 98742-2691.</p></details>
+      <details class="ab-faq-item"><summary><h3>Como contratar Amadeu Brutus para shows e eventos?</h3></summary><p>Para contratar Amadeu Brutus, envie um pedido pelo formulário Contato para shows deste site, escolhendo o assunto “Shows e contratações”. Para imprensa e entrevistas, use o mesmo formulário com o assunto “Imprensa e entrevistas”.</p></details>
       <details class="ab-faq-item"><summary><h3>Onde ouvir as músicas de Amadeu Brutus?</h3></summary><p>As músicas de Amadeu Brutus estão no Spotify, no Apple Music, no Deezer e no YouTube. No site, a seção Ouvir toca interpretações e a autoral “Até onde meus olhos podem ver”, e a seção Discografia completa traz o player do Spotify.</p></details>
       <details class="ab-faq-item"><summary><h3>Amadeu Brutus tem músicas autorais?</h3></summary><p>Sim. “Até onde meus olhos podem ver” é música autoral de Amadeu Brutus. Ela pode ser ouvida aqui no site, na seção Ouvir, e também no Spotify e no Deezer.</p></details>
       <details class="ab-faq-item"><summary><h3>Qual é o Instagram de Amadeu Brutus?</h3></summary><p>O Instagram de Amadeu Brutus é @amadeubrutus, o mesmo nome usado no TikTok. Ele também publica vídeos no YouTube, no canal Amadeu Brutus.</p></details>
