@@ -727,6 +727,9 @@ footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap
 .contato-sucesso p{margin:0;color:#d2d2da;font-size:16px;line-height:1.6}.contato-sucesso .sucesso-dica{color:#8b8b97;font-size:13px}
 .sucesso-novo{margin-top:8px;padding:14px 22px;border:1px solid #ffffff55;border-radius:2px;background:transparent;color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .sucesso-novo:hover{border-color:#fff}
+.contato-alternativa{display:inline-block;margin:10px 0 6px;padding:14px 22px;border:1px solid #ffffff55;border-radius:2px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.contato-alternativa:hover,.contato-alternativa:focus-visible{border-color:#fff}
+.contato-alternativa-texto{display:block;color:#d2d2da;font-size:14px}
 @media(max-width:860px){.contato-inner{grid-template-columns:1fr}.contato-form{grid-template-columns:1fr}}
 /* ===== IDENTIDADE AMADEU BRUTUS — preto de palco, luz prata, vermelho. Sem caixas. ===== */
 :root{--ab-preto:#050505;--ab-prata:#d9dde4;--ab-vermelho:#ff263d;--ab-texto:#f4f2ef;--ab-cinza:#a6a6ad;--ab-linha:rgba(255,255,255,.14);--ab-display:'Anton',Impact,'Arial Narrow',sans-serif;--ab-corpo:'Inter',Arial,Helvetica,sans-serif}
@@ -1751,6 +1754,19 @@ function respirar(){
  form.addEventListener('reset',()=>setTimeout(atualizarGrupo,0));
  sucesso?.querySelector('.sucesso-novo')?.addEventListener('click',()=>{sucesso.hidden=true;form.hidden=false;form.querySelector('input')?.focus()});
  const avisar=(txt,tipo)=>{status.textContent=txt;status.className='contato-status campo-largo '+(tipo||'')};
+ /* Se o envio falhar (servidor fora do ar), o visitante não perde o contato: e-mail pronto com o que ele escreveu */
+ const DESTINO='contato@amadeubrutus.com.br';
+ const semEnvio=d=>{
+  const linhas=[...form.querySelectorAll('input,select,textarea')]
+   .filter(c=>c.name&&c.name!=='site'&&c.name!=='mensagem'&&c.name in d&&String(d[c.name]).trim())
+   .map(c=>(form.querySelector('label[for="'+c.id+'"]')?.textContent||c.name)+': '+String(d[c.name]).trim());
+  const corpo=String(d.mensagem||'').trim().slice(0,1500)+'\n\n'+linhas.join('\n');
+  avisar('Não foi possível enviar pelo site agora. Sua mensagem continua aqui.','falha');
+  const link=document.createElement('a');link.className='contato-alternativa';link.textContent='Enviar por e-mail';
+  link.href='mailto:'+DESTINO+'?subject='+encodeURIComponent('Contato pelo site: '+(d.assunto||''))+'&body='+encodeURIComponent(corpo);
+  const texto=document.createElement('span');texto.className='contato-alternativa-texto';texto.textContent='ou escreva para '+DESTINO;
+  status.append(document.createElement('br'),link,texto);
+ };
  const marcar=campos=>{form.querySelectorAll('.campo').forEach(c=>c.classList.remove('erro'));campos.forEach(n=>form.querySelector('[name="'+n+'"]')?.closest('.campo')?.classList.add('erro'))};
  form.addEventListener('submit',async ev=>{
   ev.preventDefault();
@@ -1762,11 +1778,12 @@ function respirar(){
   if(faltando.length){avisar('Confira os campos destacados.','falha');form.querySelector('.campo.erro input,.campo.erro select,.campo.erro textarea')?.focus();return}
   botao.disabled=true;botao.textContent='Enviando…';avisar('');
   try{
-   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined});
    const j=await r.json().catch(()=>({}));
    if(r.ok){const nome=String(d.nome||'').trim();form.reset();marcar([]);avisar('');form.hidden=true;sucesso.querySelector('.sucesso-nome').textContent=nome?', '+nome:'';sucesso.querySelector('.sucesso-email').textContent=d.email;sucesso.hidden=false;sucesso.scrollIntoView({block:'center',behavior:'smooth'});sucesso.focus()}
-   else{marcar(j.campos||[]);avisar(j.erro||'Não foi possível enviar agora. Tente novamente.','falha')}
-  }catch(e){avisar('Sem conexão no momento. Tente novamente em instantes.','falha')}
+   else if(r.status===422||r.status===429){marcar(j.campos||[]);avisar(j.erro||'Confira os campos destacados.','falha')}
+   else semEnvio(d);
+  }catch(e){semEnvio(d)}
   finally{botao.disabled=false;botao.textContent='Enviar mensagem'}
  });
 })();
