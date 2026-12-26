@@ -105,7 +105,32 @@ const resposta = (status: number, corpo: unknown, origem: string | null) =>
 const limpar = (v: unknown, max: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 const escapar = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
+// GET ?saude=1: o alerta da plataforma pergunta a cada 5 min se o formulário consegue chegar ao banco e se o
+// aviso por e-mail está saindo. Só lê: não cria registro nem envia e-mail, e não devolve dado de ninguém.
+let saudeBoa: { em: number; corpo: string } | null = null;
+async function saude() {
+  if (saudeBoa && Date.now() - saudeBoa.em < 60_000) return new Response(saudeBoa.corpo, { headers: { "Content-Type": "application/json" } });
+  let formulario = false, email = true;
+  try {
+    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const umDia = new Date(Date.now() - 86_400_000).toISOString();
+    const { data, error } = await supabase.from("contatos_site").select("id")
+      .eq("email_notificacao_status", "falhou").gte("created_at", umDia).limit(1);
+    if (error) console.error("saude", error);
+    else {
+      formulario = true;
+      email = data.length === 0 && !!Deno.env.get("RESEND_API_KEY");
+    }
+  } catch (e) {
+    console.error("saude", e);
+  }
+  const corpo = JSON.stringify({ formulario, email });
+  saudeBoa = formulario && email ? { em: Date.now(), corpo } : null;
+  return new Response(corpo, { headers: { "Content-Type": "application/json" } });
+}
+
 Deno.serve(async (req) => {
+  if (req.method === "GET" && new URL(req.url).searchParams.has("saude")) return await saude();
   const origem = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origem) });
   if (req.method !== "POST") return resposta(405, { erro: "Método não permitido." }, origem);
